@@ -1,6 +1,6 @@
 # 2026Fall-CarMaintenanceApplication
 ## ProblemStatement
--- bullet
+- - bullet
 901459028 - Killian
 901455821 - Molly
 901437461 - Mikey
