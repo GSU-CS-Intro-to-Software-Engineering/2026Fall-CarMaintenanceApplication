@@ -1,0 +1,544 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-variant": "#2d3449", "outline-variant": "#3b494c", "secondary-fixed": "#d8e2ff", "surface-container": "#171f33", "on-tertiary": "#003824", "error-container": "#93000a", "on-primary-container": "#00626e", "surface-container-lowest": "#060e20", "on-tertiary-fixed": "#002113", "inverse-primary": "#006875", "tertiary-fixed": "#6ffbbe", "on-surface": "#dae2fd", "secondary-container": "#0566d9", "on-primary": "#00363d", "inverse-surface": "#dae2fd", "on-secondary": "#002e6a", "surface": "#0b1326", "error": "#ffb4ab", "surface-dim": "#0b1326", "surface-container-highest": "#2d3449", "on-primary-fixed": "#001f24", "on-secondary-container": "#e6ecff", "primary": "#c3f5ff", "surface-container-low": "#131b2e", "on-tertiary-container": "#006645", "secondary-fixed-dim": "#adc6ff", "surface-bright": "#31394d", "secondary": "#adc6ff", "primary-fixed": "#9cf0ff", "tertiary-container": "#5be9ad", "outline": "#849396", "on-tertiary-fixed-variant": "#005236", "tertiary-fixed-dim": "#4edea3", "surface-container-high": "#222a3d", "on-background": "#dae2fd", "background": "#0b1326", "on-error": "#690005", "primary-fixed-dim": "#00daf3", "inverse-on-surface": "#283044", "on-secondary-fixed-variant": "#004395", "primary-container": "#00e5ff", "on-surface-variant": "#bac9cc", "surface-tint": "#00daf3", "on-primary-fixed-variant": "#004f58", "tertiary": "#a8ffd2", "on-error-container": "#ffdad6", "on-secondary-fixed": "#001a42" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-md": "1rem", "space-lg": "1.5rem", "margin-tablet": "1.5rem", "gutter": "1.25rem", "space-xl": "2rem", "margin": "1rem", "space-2xl": "3rem", "space-xs": "0.25rem", "margin-desktop": "2rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem" }, "fontFamily": { "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"], "telemetry-metric": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "label-md": ["JetBrains Mono"], "display-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "500"}], "telemetry-metric": ["28px", {"lineHeight": "32px", "letterSpacing": "-0.03em", "fontWeight": "700"}], "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "0em", "fontWeight": "600"}], "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500"}], "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "title-md": ["16px", {"lineHeight": "24px", "fontWeight": "600"}] } } } }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30"><div class="w-full h-full px-gutter-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><img alt="DrivePulse Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrD9Ks05Asj8L4l8pv4bdDxA7PmaAhGq_2mTdoJVZqzvdBPSxwmbLwMsSAaBEx8Frm8BiEKjwKLkOfJxe4qIzKPVT2f5K7sFKm3E7IZb9JGHZgro6d9gJjf2sk52CwXQcV96tZUNSGLCANlID0vSlE6YWoGQIlfUrA3saIupthSiTe3TAINQRiDNDBkX5P6QxDOoN39XD2Fta3oh-QWcWs22J-Fcil8Wr9mRttgbmqSuAA"><span class="font-title-md text-title-md text-primary tracking-tight whitespace-nowrap hidden sm:inline">My Car Maintenance</span><span class="font-title-md text-title-md text-primary tracking-tight sm:hidden">DrivePulse</span></div></div><div class="flex items-center gap-space-md"><a class="relative p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" data-path="notifications" href="/alerts" title="Notification Center (2 Alerts)"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-0.5 right-0.5 px-1.5 py-0.2 bg-error text-on-error font-label-sm text-[10px] font-bold rounded-full ring-2 ring-surface-container-lowest">2</span></a><div class="flex items-center gap-space-sm pl-space-xs border-l border-outline-variant/30"><div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer group"><div class="w-7 h-7 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary text-xs font-bold font-label-sm">AD</div><div class="hidden xl:flex flex-col text-left"><span class="font-label-sm text-[11px] text-outline leading-tight">Hello,</span><span class="font-title-md text-[13px] text-on-surface font-semibold leading-tight group-hover:text-primary transition-colors">alex_driver</span></div><span class="material-symbols-outlined text-[16px] text-outline group-hover:text-primary transition-colors">expand_more</span></div></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-40 hidden lg:flex flex-col justify-between p-space-md"><div class="flex flex-col gap-space-lg"><div><p class="font-label-sm text-label-sm uppercase text-outline px-space-sm mb-space-xs">Telemetry Hub</p><nav class="flex flex-col gap-1" data-active-classes="bg-surface-container-high text-primary font-title-md"><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-path="vehicles" href="/"><span class="font-body-md text-body-md">Vehicle Fleet</span></a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors bg-surface-container-high text-primary font-title-md" data-path="notifications" href="/calendar"><span class="font-body-md text-body-md flex-1">Notifications</span><span class="px-1.5 py-0.5 rounded-full bg-error-container text-error font-label-sm text-[10px] font-bold">2 Due</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" data-path="calendar" href="/calendar"><span class="font-body-md text-body-md">Calendar</span></a></nav></div><div class="px-space-sm pt-space-xs"><div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col gap-1.5"><div class="flex items-center justify-between"><span class="font-label-sm text-[11px] text-outline">User Context</span><span class="font-label-sm text-[10px] px-1.5 py-0.5 rounded bg-tertiary-container/20 text-tertiary">Active</span></div><div class="font-title-md text-sm text-on-surface font-semibold truncate">alex_driver</div><div class="text-[11px] text-on-surface-variant font-label-sm">3 Vehicles Registered</div><div class="flex items-center gap-2 pt-1 border-t border-outline-variant/20"><a class="text-[11px] text-primary hover:underline font-label-sm" href="#">Account Settings</a><span class="text-outline">•</span><a class="text-[11px] text-outline hover:text-on-surface font-label-sm" href="#">Sign Out</a></div></div></div></div><div class="pt-space-md border-t border-outline-variant/20 flex items-center justify-between text-on-surface-variant px-space-sm"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-tertiary">sensors</span><span class="font-label-sm text-label-sm">GPS SYNC ACTIVE</span></div><span class="font-label-sm text-label-sm text-outline">v2.4.1</span></div></aside><div class="w-full lg:pl-64"><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)] px-gutter-desktop py-space-lg"><div class="flex flex-col w-full">
+<!-- Dynamic Notification Toast Bar -->
+<div class="hidden fixed bottom-6 right-6 z-50 px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary shadow-2xl flex items-center gap-space-sm border border-primary/20 backdrop-blur-md transition-all duration-300" id="status-toast">
+<span class="material-symbols-outlined text-[20px] text-primary-container">sync_saved_locally</span>
+<span class="font-body-sm text-body-sm font-medium" id="toast-message">Notification telemetry updated.</span>
+</div>
+<!-- Top Breadcrumb & Quick Exit Navigation -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm mb-space-md">
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-sm text-label-sm">
+<a class="flex items-center gap-1.5 text-primary hover:text-primary-container transition-colors font-medium" data-path="vehicles" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+        Back to Vehicles &amp; Garage Dashboard
+      </a>
+<span class="text-outline">/</span>
+<span class="text-on-surface">Telemetry Hub</span>
+<span class="text-outline">/</span>
+<span class="text-on-surface font-semibold text-primary">Alerts Engine</span>
+</div>
+<!-- Live Telemetry Status Ping -->
+
+</div>
+<!-- Header Section with Command Bar -->
+<div class="relative rounded-xl bg-surface-container-low p-space-lg mb-space-lg shadow-md overflow-hidden"><div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md"><div class="flex flex-col gap-1"><h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Notifications</h1><p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Review and take action on scheduled maintenance alerts for your vehicles.</p></div><div class="flex items-center gap-space-sm"><button class="flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary font-title-md text-body-md font-bold transition-all hover:bg-primary-fixed shadow-md hover:shadow-primary-container/30 active:scale-95" onclick="markAllRead()"><span class="material-symbols-outlined text-[20px]">done_all</span><span>Mark All as Read</span></button><button class="p-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors" onclick="toggleSettingsModal()" title="Notification Settings"><span class="material-symbols-outlined text-[22px]">settings</span></button></div></div></div>
+<!-- KPI Overview Metrics Row (4 Columns) -->
+
+<!-- Filter & Controls Toolbar Bar -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm mb-space-lg flex flex-col lg:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto p-1 bg-surface-container-lowest rounded-lg"><button class="filter-tab px-3.5 py-1.5 rounded-lg text-primary bg-surface-container-high font-title-md text-body-sm font-semibold transition-colors flex items-center gap-2" onclick="setFilter('all', this)"><span>All</span><span class="px-1.5 py-0.2 rounded-full bg-primary/20 text-primary font-label-sm text-[10px]">4</span></button><button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-2" onclick="setFilter('urgent', this)"><span>Due Now</span><span class="px-1.5 py-0.2 rounded-full bg-error-container/50 text-error font-label-sm text-[10px] font-bold">2</span></button><button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-2" onclick="setFilter('upcoming', this)"><span>Upcoming</span><span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">1</span></button><button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-2" onclick="setFilter('resolved', this)"><span>Resolved</span><span class="px-1.5 py-0.2 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-[10px]">1</span></button></div><div class="flex flex-col sm:flex-row items-center gap-space-sm w-full lg:w-auto"><div class="relative w-full sm:w-80"><span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline">search</span><input class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container" id="search-input" onkeyup="handleSearch()" placeholder="Search notifications..." type="text"></div></div></div>
+<!-- Notification Cards Stream -->
+<div class="flex flex-col gap-space-md" id="notifications-stream"><!-- CARD 1: OVERDUE / URGENT (RAV4 HYBRID) -->
+<article class="notification-card group relative p-space-lg rounded-xl bg-surface-container-low shadow-sm transition-all hover:bg-surface-container hover:shadow-xl" data-category="urgent" data-vehicle="toyota rav4 hybrid">
+  <div class="flex flex-col xl:flex-row gap-space-lg items-start xl:items-center justify-between">
+    <div class="flex items-start gap-space-md flex-1">
+      <div class="w-12 h-12 rounded-xl bg-error-container/20 text-error flex items-center justify-center shrink-0 shadow-inner">
+        <span class="material-symbols-outlined text-[26px]">oil_barrel</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-error-container text-error font-label-sm text-label-sm uppercase font-bold flex items-center gap-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-error animate-ping"></span>
+            Overdue
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">
+            2020 Toyota RAV4 Hybrid
+          </span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">
+          Oil &amp; Filter Service Due Now
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Synthetic engine oil breakdown threshold reached. Recommended service interval elapsed.
+        </p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px] text-primary">update</span>
+            Interval: <span class="text-on-surface font-medium">180 days</span>
+          </span>
+          <span class="text-outline">•</span>
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px]">event</span>
+            Last Service: <span class="text-on-surface font-medium">2023-11-20</span>
+          </span>
+          <span class="text-outline">•</span>
+          <span class="flex items-center gap-1.5 text-error">
+            <span class="material-symbols-outlined text-[15px]">warning</span>
+            Due: <span class="font-semibold underline">2024-05-18</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-space-xs w-full xl:w-auto xl:justify-end border-t xl:border-t-0 pt-space-sm xl:pt-0 border-outline-variant/20">
+      <button class="px-space-md py-2.5 rounded-lg bg-primary-container hover:bg-primary-fixed text-on-primary font-title-md text-body-sm font-bold shadow transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap" onclick="markTaskDone('101', 'Oil Change', '2020 Toyota RAV4 Hybrid')">
+        <span class="material-symbols-outlined text-[18px]">task_alt</span>
+        <span>Mark Done</span>
+      </button>
+      <button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-1.5 whitespace-nowrap" onclick="snoozeAlert(this, '101', 7)">
+        <span class="material-symbols-outlined text-[18px]">snooze</span>
+        <span>Snooze 7d</span>
+      </button>
+    </div>
+  </div>
+</article>
+<!-- CARD 2: DUE TODAY / URGENT (MAZDA MX-5 MIATA) -->
+<article class="notification-card group relative p-space-lg rounded-xl bg-surface-container-low shadow-sm transition-all hover:bg-surface-container hover:shadow-xl" data-category="urgent" data-vehicle="mazda mx-5 miata">
+  <div class="flex flex-col xl:flex-row gap-space-lg items-start xl:items-center justify-between">
+    <div class="flex items-start gap-space-md flex-1">
+      <div class="w-12 h-12 rounded-xl bg-error-container/20 text-error flex items-center justify-center shrink-0 shadow-inner">
+        <span class="material-symbols-outlined text-[26px]">tire_repair</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-error-container/90 text-on-error-container font-label-sm text-label-sm uppercase font-bold flex items-center gap-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-error"></span>
+            Due Today
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">
+            2018 Mazda MX-5 Miata
+          </span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">
+          Tire &amp; Brake Telemetry Inspection
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Scheduled seasonal chassis and brake pad thickness inspection due today.
+        </p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px] text-primary">update</span>
+            Interval: <span class="text-on-surface font-medium">180 days</span>
+          </span>
+          <span class="text-outline">•</span>
+          <span class="flex items-center gap-1.5 text-error">
+            <span class="material-symbols-outlined text-[15px]">event</span>
+            Target: <span class="font-semibold">Today (2024-05-18)</span>
+          </span>
+          <span class="text-outline">•</span>
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px]">speed</span>
+            Current: <span class="text-on-surface font-medium">41,200 mi</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-space-xs w-full xl:w-auto xl:justify-end border-t xl:border-t-0 pt-space-sm xl:pt-0 border-outline-variant/20">
+      <button class="px-space-md py-2.5 rounded-lg bg-primary-container hover:bg-primary-fixed text-on-primary font-title-md text-body-sm font-bold shadow transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap" onclick="markTaskDone('102', 'Brake Inspection', '2018 Mazda MX-5 Miata')">
+        <span class="material-symbols-outlined text-[18px]">check</span>
+        <span>Mark Done</span>
+      </button>
+      <button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-1.5 whitespace-nowrap" onclick="snoozeAlert(this, '102', 7)">
+        <span class="material-symbols-outlined text-[16px]">schedule</span>
+        <span>Snooze 7d</span>
+      </button>
+    </div>
+  </div>
+</article>
+<!-- CARD 3: UPCOMING REMINDER / WARNING (TESLA MODEL 3) -->
+<article class="notification-card group relative p-space-lg rounded-xl bg-surface-container-low shadow-sm transition-all hover:bg-surface-container hover:shadow-xl" data-category="upcoming" data-vehicle="tesla model 3 ev">
+  <div class="flex flex-col xl:flex-row gap-space-lg items-start xl:items-center justify-between">
+    <div class="flex items-start gap-space-md flex-1">
+      <div class="w-12 h-12 rounded-xl bg-secondary-container/20 text-secondary-fixed flex items-center justify-center shrink-0 shadow-inner">
+        <span class="material-symbols-outlined text-[26px]">battery_charging_full</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm uppercase font-semibold flex items-center gap-1">
+            <span class="h-1.5 w-1.5 rounded-full bg-primary-container"></span>
+            Upcoming
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">
+            2022 Tesla Model 3 Long Range
+          </span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">
+          High Voltage Battery Pack Diagnostics Approaching
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Annual battery cell balancing &amp; coolant loop check scheduled in <strong class="text-tertiary">72 days</strong> (2025-03-15).
+        </p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px] text-primary">timelapse</span>
+            Interval: <span class="text-on-surface font-medium">365 days</span>
+          </span>
+          <span class="text-outline">•</span>
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px]">event</span>
+            Scheduled: <span class="text-on-surface font-medium">2025-03-15</span>
+          </span>
+          <span class="text-outline">•</span>
+          <span class="flex items-center gap-1.5 text-tertiary">
+            <span class="material-symbols-outlined text-[15px]">verified</span>
+            Status: On Schedule
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-space-xs w-full xl:w-auto xl:justify-end border-t xl:border-t-0 pt-space-sm xl:pt-0 border-outline-variant/20">
+      <button class="px-space-md py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-body-sm font-medium transition-colors flex items-center gap-1.5 whitespace-nowrap" onclick="viewTaskSpec('Battery Check', '2022 Tesla Model 3', '365 Days', '2025-03-15')">
+        <span class="material-symbols-outlined text-[16px] text-primary">info</span>
+        <span>View Details</span>
+      </button>
+    </div>
+  </div>
+</article>
+<!-- CARD 4: COMPLETED / RESOLVED LOG (MX-5 SPARK PLUGS) -->
+<article class="notification-card group relative p-space-lg rounded-xl bg-surface-container-lowest/80 opacity-75 hover:opacity-100 shadow-sm transition-all hover:bg-surface-container-low" data-category="resolved" data-vehicle="mazda mx-5 miata">
+  <div class="flex flex-col xl:flex-row gap-space-lg items-start xl:items-center justify-between">
+    <div class="flex items-start gap-space-md flex-1">
+      <div class="w-12 h-12 rounded-xl bg-tertiary-container/10 text-tertiary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[26px]">verified</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm uppercase font-semibold flex items-center gap-1">
+            Resolved
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">
+            2018 Mazda MX-5 Miata
+          </span>
+        </div>
+        <h2 class="font-headline-sm text-headline-sm text-on-surface/90 font-medium mt-1">
+          Spark Plugs Replacement &amp; Ignition Timing
+        </h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          Maintenance recorded and verified. Next recurrence due in 730 days (2026-04-01).
+        </p>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px] text-tertiary">check_circle</span>
+            Completed: <span class="text-on-surface">2024-04-01</span>
+          </span>
+          <span class="text-outline">•</span>
+          <span class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[15px]">event_repeat</span>
+            Next Cycle: <span class="text-on-surface">2026-04-01</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-space-xs w-full xl:w-auto xl:justify-end border-t xl:border-t-0 pt-space-sm xl:pt-0 border-outline-variant/20">
+      <button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-1.5" onclick="showToast('Log receipt #MX5-SP-298 exported to PDF.')">
+        <span class="material-symbols-outlined text-[16px] text-outline">receipt_long</span>
+        <span>View Work Order</span>
+      </button>
+    </div>
+  </div>
+</article></div>
+<!-- Notification Settings Flyout / Modal (Hidden by default) -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-space-md bg-surface-container-lowest/80 backdrop-blur-md" id="settings-modal">
+<div class="w-full max-w-xl bg-surface-container-low rounded-xl p-space-lg shadow-2xl border border-outline-variant/30 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Notification Daemon Settings</h3>
+</div>
+<button class="text-outline hover:text-on-surface p-1 rounded-lg" onclick="toggleSettingsModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Configure how backend telemetry alerts trigger dispatch rules and threshold notifications via Python <code class="text-primary font-label-sm">NotificationService</code>.
+      </p>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container cursor-pointer">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-medium">Automatic Due-Date Polling</span>
+<span class="font-body-sm text-body-sm text-outline">Run check_due() automatically on vehicle ignition sync</span>
+</div>
+<input checked="" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0 w-5 h-5 cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container cursor-pointer">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-medium">Push Urgent Engine Warnings</span>
+<span class="font-body-sm text-body-sm text-outline">Immediate alert banner for tasks expired &gt; 0 days</span>
+</div>
+<input checked="" class="rounded bg-surface-container-lowest border-outline-variant text-primary-container focus:ring-0 w-5 h-5 cursor-pointer" type="checkbox">
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container cursor-pointer">
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-medium">Snooze Horizon Interval</span>
+<span class="font-body-sm text-body-sm text-outline">Default duration when snoozing maintenance items</span>
+</div>
+<select class="bg-surface-container-lowest text-on-surface font-label-sm text-label-sm rounded p-1.5 border border-outline-variant/30">
+<option>7 Days</option>
+<option>14 Days</option>
+<option>30 Days</option>
+</select>
+</label>
+</div>
+<div class="flex justify-end gap-space-sm pt-space-sm border-t border-outline-variant/20">
+<button class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-title-md text-body-sm" onclick="toggleSettingsModal()">
+          Cancel
+        </button>
+<button class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary font-title-md text-body-sm font-semibold" onclick="toggleSettingsModal(); showToast('Telemetry dispatch settings saved.')">
+          Save Preferences
+        </button>
+</div>
+</div>
+</div>
+<!-- Detail Spec Modal for Maintenance Task -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-space-md bg-surface-container-lowest/80 backdrop-blur-md" id="spec-modal">
+<div class="w-full max-w-lg bg-surface-container-low rounded-xl p-space-lg shadow-2xl border border-outline-variant/30 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold" id="spec-title">Maintenance Task Specification</h3>
+<button class="text-outline hover:text-on-surface p-1 rounded-lg" onclick="closeSpecModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-lowest flex flex-col gap-2 font-label-sm text-body-sm">
+<div class="flex justify-between"><span class="text-outline">Vehicle:</span> <span class="text-primary font-semibold" id="spec-vehicle">--</span></div>
+<div class="flex justify-between"><span class="text-outline">Recurrence Rule:</span> <span class="text-on-surface" id="spec-interval">--</span></div>
+<div class="flex justify-between"><span class="text-outline">Target Date:</span> <span class="text-tertiary" id="spec-due">--</span></div>
+<div class="flex justify-between"><span class="text-outline">Sensor Trigger:</span> <span class="text-on-surface">OBD-II Diagnostic Interval</span></div>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-primary-container text-on-primary font-title-md text-body-sm font-bold" onclick="closeSpecModal()">
+        Close Specification
+      </button>
+</div>
+</div>
+<!-- Bottom Global Garage Hub Quick Exit Banner -->
+<div class="mt-space-2xl pt-space-lg border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-space-md pb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">garage_home</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-body-md text-on-surface font-semibold">Done reviewing maintenance alerts?</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Return to the complete fleet garage to log odometer readings or adjust vehicle profiles.</span>
+</div>
+</div>
+<a class="px-space-lg py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-title-md text-title-md font-bold transition-all flex items-center gap-2 shadow-sm whitespace-nowrap active:scale-95" data-path="vehicles" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span>← Back to Vehicles &amp; Garage Dashboard</span>
+</a>
+</div>
+</div>
+<script>
+  // Toast Helper
+  function showToast(msg) {
+    const toast = document.getElementById('status-toast');
+    const msgEl = document.getElementById('toast-message');
+    msgEl.innerText = msg;
+    toast.classList.remove('hidden');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 3800);
+  }
+
+  // Trigger Check Due Sync
+  function triggerSync() {
+    const icon = document.getElementById('sync-icon');
+    icon.classList.add('animate-spin');
+    showToast('Executing NotificationService.check_due(alex_driver, 2024-05-18)...');
+    setTimeout(() => {
+      icon.classList.remove('animate-spin');
+      showToast('Sync complete. Telemetry status verified (2 urgent alerts active).');
+    }, 900);
+  }
+
+  // Mark All Read
+  function markAllRead() {
+    const cards = document.querySelectorAll('.notification-card');
+    cards.forEach(c => {
+      c.classList.add('opacity-60');
+    });
+    const kpi = document.getElementById('kpi-urgent-count');
+    if (kpi) kpi.innerText = '0';
+    showToast('All notifications acknowledged.');
+  }
+
+  // Filter Handling
+  function setFilter(category, buttonEl) {
+    document.querySelectorAll('.filter-tab').forEach(b => {
+      b.classList.remove('bg-surface-container-high', 'text-primary');
+      b.classList.add('text-on-surface-variant');
+    });
+    buttonEl.classList.add('bg-surface-container-high', 'text-primary');
+    buttonEl.classList.remove('text-on-surface-variant');
+
+    const cards = document.querySelectorAll('.notification-card');
+    cards.forEach(card => {
+      const cardCategory = card.getAttribute('data-category');
+      if (category === 'all') {
+        card.classList.remove('hidden');
+      } else if (category === cardCategory) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  // Search Handling
+  function handleSearch() {
+    const term = document.getElementById('search-input').value.toLowerCase();
+    const cards = document.querySelectorAll('.notification-card');
+    cards.forEach(card => {
+      const text = card.innerText.toLowerCase();
+      if (text.includes(term)) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+  }
+
+  // Sort Handling
+  function handleSort(criteria) {
+    showToast(`Re-ordering notification telemetry by: ${criteria}`);
+  }
+
+  // Mark Single Task Done
+  function markTaskDone(notifId, taskName, vehicleName) {
+    showToast(`Logged maintenance for "${taskName}" on ${vehicleName}. Recalculating next due (+180d)...`);
+    const card = event.target.closest('.notification-card');
+    if (card) {
+      card.style.transition = 'all 0.4s ease';
+      card.style.transform = 'translateX(20px)';
+      card.style.opacity = '0.3';
+      setTimeout(() => {
+        card.setAttribute('data-category', 'resolved');
+        card.style.transform = 'none';
+        card.classList.add('bg-surface-container-lowest/80', 'opacity-70');
+      }, 400);
+    }
+    const kpi = document.getElementById('kpi-urgent-count');
+    if (kpi && parseInt(kpi.innerText) > 0) {
+      kpi.innerText = String(parseInt(kpi.innerText) - 1);
+    }
+  }
+
+  // Snooze Alert
+  function snoozeAlert(buttonEl, notifId, days) {
+    showToast(`Alert #${notifId} snoozed for ${days} days.`);
+    const card = buttonEl.closest('.notification-card');
+    if (card) {
+      card.classList.add('opacity-40');
+    }
+  }
+
+  // Toggle Reminder
+  function toggleReminder(buttonEl, notifId) {
+    const isCurrentlyOn = buttonEl.innerText.includes('ON');
+    if (isCurrentlyOn) {
+      buttonEl.innerHTML = '<span class="material-symbols-outlined text-[16px]">notifications_off</span><span>Reminders: OFF</span>';
+      buttonEl.classList.remove('text-tertiary');
+      buttonEl.classList.add('text-outline');
+      showToast(`Task #${notifId}: reminders_on set to False.`);
+    } else {
+      buttonEl.innerHTML = '<span class="material-symbols-outlined text-[16px]">notifications</span><span>Reminders: ON</span>';
+      buttonEl.classList.remove('text-outline');
+      buttonEl.classList.add('text-tertiary');
+      showToast(`Task #${notifId}: reminders_on set to True.`);
+    }
+  }
+
+  // Settings Modal
+  function toggleSettingsModal() {
+    const modal = document.getElementById('settings-modal');
+    modal.classList.toggle('hidden');
+  }
+
+  // Task Spec Modal
+  function viewTaskSpec(name, vehicle, interval, due) {
+    document.getElementById('spec-title').innerText = name + ' Specification';
+    document.getElementById('spec-vehicle').innerText = vehicle;
+    document.getElementById('spec-interval').innerText = interval;
+    document.getElementById('spec-due').innerText = due;
+    document.getElementById('spec-modal').classList.remove('hidden');
+  }
+
+  function closeSpecModal() {
+    document.getElementById('spec-modal').classList.add('hidden');
+  }
+</script></main></div>
+
+
+
+<script>
+async function loadAlerts() {
+  const res = await fetch('/api/notifications');
+  const data = await res.json();
+
+  const stream = document.getElementById('notifications-stream');
+  if (!stream) return;
+
+  // Update the top badge counts
+  const badges = document.querySelectorAll('[data-path="notifications"] span:last-child');
+  badges.forEach(b => {
+    if (b.textContent.includes('Due')) b.textContent = `${data.count} Due`;
+    else b.textContent = data.count;
+  });
+
+  if (data.notifications.length === 0) {
+    stream.innerHTML = `
+      <div class="p-space-lg rounded-xl bg-surface-container-low text-on-surface-variant text-center">
+        No due maintenance notifications right now.
+      </div>`;
+    return;
+  }
+
+  stream.innerHTML = data.notifications.map(n => {
+    const readableTask = n.task_name.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    return `
+      <article class="notification-card group relative p-space-lg rounded-xl bg-surface-container-low shadow-sm transition-all hover:bg-surface-container hover:shadow-xl" data-category="urgent" data-vehicle="${n.vehicle_name.toLowerCase()}">
+        <div class="flex flex-col xl:flex-row gap-space-lg items-start xl:items-center justify-between">
+          <div class="flex items-start gap-space-md flex-1">
+            <div class="w-12 h-12 rounded-xl bg-error-container/20 text-error flex items-center justify-center shrink-0 shadow-inner">
+              <span class="material-symbols-outlined text-[26px]">warning</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-error-container text-error font-label-sm text-label-sm uppercase font-bold flex items-center gap-1">
+                  <span class="h-1.5 w-1.5 rounded-full bg-error animate-ping"></span>
+                  Due Now
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">
+                  ${n.vehicle_name}
+                </span>
+              </div>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">
+                ${readableTask} Service Due
+              </h2>
+              <p class="font-body-md text-body-md text-on-surface-variant">
+                ${n.message}
+              </p>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+                <span class="flex items-center gap-1.5 text-error">
+                  <span class="material-symbols-outlined text-[15px]">event</span>
+                  Due Date: <span class="font-semibold underline">${n.due_date}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-space-xs w-full xl:w-auto xl:justify-end border-t xl:border-t-0 pt-space-sm xl:pt-0 border-outline-variant/20">
+            <button class="px-space-md py-2.5 rounded-lg bg-primary-container hover:bg-primary-fixed text-on-primary font-title-md text-body-sm font-bold shadow transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap" onclick="completeLiveTask(${n.vehicle_id}, '${n.task_name}')">
+              <span class="material-symbols-outlined text-[18px]">task_alt</span>
+              <span>Mark Done</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+async function completeLiveTask(vehicleId, taskName) {
+  const res = await fetch(`/api/vehicles/${vehicleId}/tasks/complete`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ task_name: taskName })
+  });
+
+  if (res.ok) {
+    showToast(`Completed ${taskName.replace(/_/g, ' ')}!`);
+    await loadAlerts();
+  }
+}
+
+loadAlerts();
+</script>
+
+</body></html>
