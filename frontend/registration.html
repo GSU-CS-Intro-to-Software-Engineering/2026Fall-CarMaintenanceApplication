@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>Create Account — My Car Maintenance</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    @layer base { html, body { width: 100vw; min-height: 100vh; margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary-fixed-dim": "#4edea3", "surface-container-high": "#222a3e", "on-error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#005236", "surface-container": "#171f33", "on-primary-fixed-variant": "#004f58",
+            "inverse-surface": "#dbe2fd", "outline": "#849396", "primary-fixed-dim": "#00daf3",
+            "secondary-container": "#0566d9", "surface-container-low": "#131b2e", "surface-bright": "#31394d",
+            "on-primary-container": "#006f7c", "surface-dim": "#0b1326", "surface-container-lowest": "#060d20",
+            "secondary-fixed": "#d8e2ff", "on-tertiary-fixed": "#002113", "on-secondary-fixed-variant": "#004395",
+            "inverse-on-surface": "#283044", "error-container": "#93000a", "inverse-primary": "#006875",
+            "on-tertiary": "#003824", "surface-variant": "#2d3449", "tertiary-container": "#5be9ad",
+            "on-error": "#690005", "primary-fixed": "#9cf0ff", "primary-container": "#9cf0ff",
+            "surface-tint": "#00daf3", "on-secondary": "#002e6a", "secondary-fixed-dim": "#adc6ff",
+            "on-primary-fixed": "#001f24", "on-background": "#dbe2fd", "on-primary": "#00363d",
+            "primary": "#c3f5ff", "on-secondary-fixed": "#001a42", "on-tertiary-container": "#12724f",
+            "on-surface-variant": "#bac9cc", "error": "#ffb4ab", "on-surface": "#dae2fd",
+            "surface-container-highest": "#2d3449", "surface": "#0b1326", "outline-variant": "#40484a",
+            "tertiary": "#a8ffd2", "secondary": "#adc6ff", "tertiary-fixed": "#9ef4c8",
+            "background": "#0b1326", "on-secondary-container": "#e6ecff"
+          },
+          borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+          spacing: {
+            "margin": "1rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-lg": "1.5rem",
+            "gutter": "1.25rem", "space-sm": "0.5rem", "margin-tablet": "1.5rem", "space-xs": "0.25rem",
+            "space-md": "1rem", "space-xl": "2rem", "space-2xl": "3rem"
+          },
+          fontFamily: {
+            "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"], "headline-sm": ["Plus Jakarta Sans"],
+            "title-md": ["Plus Jakarta Sans"], "label-md": ["JetBrains Mono"], "body-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "0em", fontWeight: "600" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "500" }],
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+  <!-- Top Bar -->
+  <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)] border-b border-outline-variant/30">
+    <div class="flex items-center justify-between px-margin py-3 w-full max-w-6xl mx-auto">
+      <a href="/login" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface hover:text-primary hover:bg-surface-container-high transition-colors font-label-md text-label-md uppercase tracking-widest">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        <span>RETURN</span>
+      </a>
+      <a href="/login" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent text-primary hover:bg-primary-container/20 border border-primary/30 transition-colors font-label-md text-label-md uppercase tracking-widest">
+        <span>LOGIN</span>
+        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Centered Registration Card -->
+  <main class="flex-1 flex flex-col items-center justify-center w-full pt-20 pb-10 px-margin bg-surface">
+    <div class="flex flex-col gap-5 w-full max-w-md mx-auto">
+      <div class="flex flex-col gap-1">
+        <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">New Account</span>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase tracking-tight">User Registration</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Create an account to start tracking your vehicles and service intervals.</p>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="register-error" class="hidden p-3 rounded-lg bg-error-container/40 border border-error/50 text-error font-body-sm text-body-sm flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">error</span>
+        <span id="register-error-text">Please check your inputs.</span>
+      </div>
+
+      <form id="register-form" class="flex flex-col gap-4 p-space-lg rounded-xl bg-surface-container shadow-xl border border-outline-variant/20">
+        <!-- Username -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface uppercase" for="username">Username</label>
+          <input autocomplete="off" class="w-full bg-surface-container-lowest text-primary font-label-md text-label-md px-3 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-fixed-dim focus:bg-surface-container-high transition-all placeholder:text-outline/50" id="username" name="username" placeholder="Enter username" required type="text">
+        </div>
+
+        <!-- Confirm Username -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface uppercase" for="confirm-username">Confirm Username</label>
+          <input autocomplete="off" class="w-full bg-surface-container-lowest text-primary font-label-md text-label-md px-3 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-fixed-dim focus:bg-surface-container-high transition-all placeholder:text-outline/50" id="confirm-username" name="confirmUsername" placeholder="Re-enter username" required type="text">
+        </div>
+
+        <!-- Password -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface uppercase" for="password">Password</label>
+          <input autocomplete="new-password" class="w-full bg-surface-container-lowest text-on-surface font-label-md text-label-md px-3 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-fixed-dim focus:bg-surface-container-high transition-all placeholder:text-outline/50" id="password" name="password" placeholder="Enter password" required type="password">
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="flex flex-col gap-1.5">
+          <label class="font-label-md text-label-md text-on-surface uppercase" for="confirm-password">Confirm Password</label>
+          <input autocomplete="new-password" class="w-full bg-surface-container-lowest text-on-surface font-label-md text-label-md px-3 py-2.5 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-fixed-dim focus:bg-surface-container-high transition-all placeholder:text-outline/50" id="confirm-password" name="confirmPassword" placeholder="Re-enter password" required type="password">
+        </div>
+
+        <!-- Submit -->
+        <div class="pt-2">
+          <button class="w-full py-3 px-space-md rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md uppercase tracking-wider font-bold flex items-center justify-center gap-2 hover:shadow-[0_0_20px_rgba(0,218,243,0.4)] active:scale-[0.99] transition-all" id="btn-register" type="submit">
+            <span>Create Account</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-outline-variant/20 flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+          <span>Already have an account?</span>
+          <a href="/login" class="text-primary hover:underline font-semibold">Sign In</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById('register-error');
+      const errorText = document.getElementById('register-error-text');
+      const btn = document.getElementById('btn-register');
+      const originalHTML = btn.innerHTML;
+
+      errorBox.classList.add('hidden');
+
+      const username = document.getElementById('username').value.trim();
+      const confirmUsername = document.getElementById('confirm-username').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+
+      if (username !== confirmUsername) {
+        errorText.textContent = 'Usernames do not match.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errorText.textContent = 'Passwords do not match.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="inline-block w-4 h-4 border-2 border-on-primary-container border-t-transparent rounded-full animate-spin"></span><span>CREATING ACCOUNT...</span>`;
+
+      try {
+        const res = await fetch('/api/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        if (res.ok) {
+          window.location.href = '/';
+        } else {
+          const data = await res.json();
+          errorText.textContent = data.detail || 'Could not create account.';
+          errorBox.classList.remove('hidden');
+          btn.disabled = false;
+          btn.innerHTML = originalHTML;
+        }
+      } catch (err) {
+        errorText.textContent = 'Unable to reach server.';
+        errorBox.classList.remove('hidden');
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+      }
+    });
+  </script>
+</body>
+</html>

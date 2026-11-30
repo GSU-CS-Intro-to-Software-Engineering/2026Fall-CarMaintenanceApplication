@@ -1,0 +1,127 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "alex_driver",
+      "passw_hash": "65df017abf84d99b550713fa7bade416ab8e3a475bfab8404b6201e541898aa9",
+      "vehicles": [
+        {
+          "id": 1,
+          "type": "ev",
+          "model_name": "Tesla Model 3 Long Range",
+          "year": 2022,
+          "odometer": 42850,
+          "weekly_mileage": 280,
+          "category": "Active Commuter",
+          "tasks": [
+            {
+              "name": "battery_check",
+              "interval_days": 365,
+              "last_done": "2026-11-30",
+              "reminders_on": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "hybrid",
+          "model_name": "Toyota RAV4 Hybrid AWD",
+          "year": 2020,
+          "odometer": 68400,
+          "weekly_mileage": 150,
+          "category": "Active Commuter",
+          "tasks": [
+            {
+              "name": "oil_change",
+              "interval_days": 180,
+              "last_done": "2026-05-14",
+              "reminders_on": true
+            },
+            {
+              "name": "battery_check",
+              "interval_days": 365,
+              "last_done": "2026-11-30",
+              "reminders_on": true
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "type": "petrol",
+          "model_name": "Mazda MX-5 Miata Club",
+          "year": 2018,
+          "odometer": 31200,
+          "weekly_mileage": 60,
+          "category": "Seasonal / Weekend",
+          "tasks": [
+            {
+              "name": "oil_change",
+              "interval_days": 180,
+              "last_done": "2026-11-30",
+              "reminders_on": true
+            },
+            {
+              "name": "spark_plugs",
+              "interval_days": 730,
+              "last_done": "2026-11-30",
+              "reminders_on": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "username": "marleny2132",
+      "passw_hash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f",
+      "vehicles": [
+        {
+          "id": 1,
+          "type": "petrol",
+          "model_name": "Toyota Camry",
+          "year": 2011,
+          "odometer": 230000,
+          "weekly_mileage": 230,
+          "category": "Active Commuter",
+          "tasks": [
+            {
+              "name": "oil_change",
+              "interval_days": 180,
+              "last_done": "2026-06-03",
+              "reminders_on": true
+            },
+            {
+              "name": "spark_plugs",
+              "interval_days": 730,
+              "last_done": "2026-11-30",
+              "reminders_on": true
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "type": "petrol",
+          "model_name": "Nissan Sentra",
+          "year": 2011,
+          "odometer": 160600,
+          "weekly_mileage": 200,
+          "category": "Active Commuter",
+          "tasks": [
+            {
+              "name": "oil_change",
+              "interval_days": 180,
+              "last_done": "2026-06-03",
+              "reminders_on": true
+            },
+            {
+              "name": "spark_plugs",
+              "interval_days": 730,
+              "last_done": "2026-11-30",
+              "reminders_on": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
