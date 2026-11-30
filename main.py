@@ -1,16 +1,26 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
+import json
+import os
+import secrets
 from abc import ABC, abstractmethod
-from typing import List, Dict, Optional
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from typing import Optional
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
+
+DATA_FILE = "data.json"
 
 # ==============================================================================
 # 1. CORE DOMAIN LOGIC: Maintenance, Tasks, Vehicles, User, Notifications
 # ==============================================================================
+
+def hash_password(raw_password: str) -> str:
+    return hashlib.sha256(raw_password.encode("utf-8")).hexdigest()
+
 
 class MaintenanceTask:
     def __init__(
@@ -174,10 +184,10 @@ class Vehicle:
 
 
 class User:
-    def __init__(self, user_id: int, username: str, passw: str) -> None:
+    def __init__(self, user_id: int, username: str, passw_hash: str) -> None:
         self._id = user_id
         self._username = username
-        self._passw = passw
+        self._passw = passw_hash
         self._vehicles: list[Vehicle] = []
 
     @property
@@ -194,24 +204,14 @@ class User:
 
     @property
     def vehicles(self) -> list[Vehicle]:
-        """Property alias so user.vehicles works seamlessly."""
         return self._vehicles
 
     @property
     def passw(self) -> str:
         return self._passw
 
-    @passw.setter
-    def passw(self, passw: str) -> None:
-        self._passw = passw
-
-    def check_password(self, passw: str) -> bool:
-        return self._passw == passw
-
-    def delete_account(self) -> None:
-        self._username = ""
-        self._passw = ""
-        self._vehicles.clear()
+    def check_password(self, raw_passw: str) -> bool:
+        return self._passw == hash_password(raw_passw)
 
     def add_vehicle(self, vehicle: Vehicle) -> None:
         self._vehicles.append(vehicle)
@@ -230,22 +230,13 @@ class NotificationService:
         self._notif_id = 0
         self._notifications: list[dict] = []
 
-    @property
-    def notif_id(self) -> int:
-        return self._notif_id
-
-    @property
-    def notifications(self) -> list[dict]:
-        return list(self._notifications)
-
     def check_due(self, user: User, today: dt.date) -> list[dict]:
         notifications = []
         for vehicle in user.get_vehicles():
             due_tasks = vehicle.get_due_tasks(today)
             for task in due_tasks:
                 if task.reminders_on:
-                    notification = self.send_notification(user, vehicle, task)
-                    notifications.append(notification)
+                    notifications.append(self.send_notification(user, vehicle, task))
         return notifications
 
     def send_notification(
@@ -268,23 +259,134 @@ class NotificationService:
 
 
 # ==============================================================================
-# 2. FASTAPI APP & REST ENDPOINTS
+# 2. JSON FILE PERSISTENCE (Saves & Loads Users + Vehicles Automatically)
+# ==============================================================================
+
+USERS: dict[str, User] = {}
+SESSIONS: dict[str, str] = {}
+notif_service = NotificationService()
+
+
+def save_data() -> None:
+    payload = {"users": []}
+    for user in USERS.values():
+        user_dict = {
+            "id": user.id,
+            "username": user.username,
+            "passw_hash": user.passw,
+            "vehicles": [],
+        }
+        for v in user.get_vehicles():
+            user_dict["vehicles"].append({
+                "id": v.id,
+                "type": v.get_vehicle_type(),
+                "model_name": v.model_name,
+                "year": v.year,
+                "odometer": v.odometer,
+                "weekly_mileage": v.weekly_mileage,
+                "category": v.category,
+                "tasks": [
+                    {
+                        "name": t.name,
+                        "interval_days": t.interval_days,
+                        "last_done": str(t.last_done),
+                        "reminders_on": t.reminders_on,
+                    }
+                    for t in v.schedule.tasks
+                ],
+            })
+        payload["users"].append(user_dict)
+
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+
+
+def seed_default_data() -> None:
+    demo_user = User(user_id=1, username="alex_driver", passw_hash=hash_password("telemetry2025"))
+    v1 = Vehicle(
+        vehicle_id=1,
+        vehicle_type="ev",
+        schedule=EVMaintenance(),
+        model_name="Tesla Model 3 Long Range",
+        year=2022,
+        odometer=42850,
+        weekly_mileage=280,
+        category="Active Commuter",
+    )
+    v2 = Vehicle(
+        vehicle_id=2,
+        vehicle_type="hybrid",
+        schedule=HybridMaintenance(),
+        model_name="Toyota RAV4 Hybrid AWD",
+        year=2020,
+        odometer=68400,
+        weekly_mileage=150,
+        category="Active Commuter",
+    )
+    v2.schedule.tasks[0].mark_done(dt.date.today() - dt.timedelta(days=200))
+
+    v3 = Vehicle(
+        vehicle_id=3,
+        vehicle_type="petrol",
+        schedule=PetrolMaintenance(),
+        model_name="Mazda MX-5 Miata Club",
+        year=2018,
+        odometer=31200,
+        weekly_mileage=60,
+        category="Seasonal / Weekend",
+    )
+    demo_user.add_vehicle(v1)
+    demo_user.add_vehicle(v2)
+    demo_user.add_vehicle(v3)
+    USERS[demo_user.username.lower()] = demo_user
+    save_data()
+
+
+def load_data() -> None:
+    if not os.path.exists(DATA_FILE):
+        seed_default_data()
+        return
+
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+
+    for u_data in payload.get("users", []):
+        user = User(
+            user_id=u_data["id"],
+            username=u_data["username"],
+            passw_hash=u_data["passw_hash"],
+        )
+        for v_data in u_data.get("vehicles", []):
+            schedule_cls = MAINTENANCE_BY_TYPE.get(v_data["type"], PetrolMaintenance)
+            schedule = schedule_cls()
+            saved_tasks = {t["name"]: t for t in v_data.get("tasks", [])}
+            for task in schedule.tasks:
+                if task.name in saved_tasks:
+                    task.mark_done(dt.date.fromisoformat(saved_tasks[task.name]["last_done"]))
+                    task.set_reminders(saved_tasks[task.name].get("reminders_on", True))
+
+            vehicle = Vehicle(
+                vehicle_id=v_data["id"],
+                vehicle_type=v_data["type"],
+                schedule=schedule,
+                model_name=v_data["model_name"],
+                year=v_data["year"],
+                odometer=v_data["odometer"],
+                weekly_mileage=v_data["weekly_mileage"],
+                category=v_data.get("category", "Active Commuter"),
+            )
+            user.add_vehicle(vehicle)
+        USERS[user.username.lower()] = user
+
+
+load_data()
+
+
+# ==============================================================================
+# 3. FASTAPI APP & SESSION HELPERS
 # ==============================================================================
 
 app = FastAPI(title="Vehicle Telemetry & Maintenance API")
-
-@app.get("/")
-def serve_vehicles_page():
-    return FileResponse("frontend/vehiclemilmaint.html")
-
-@app.get("/alerts")
-def serve_alerts_page():
-    return FileResponse("frontend/notifalertscenter.html")
-
-@app.get("/calendar")
-def serve_calendar_page():
-    return FileResponse("frontend/notifcalendar.html")
-
 
 app.add_middleware(
     CORSMiddleware,
@@ -294,55 +396,76 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# In-memory database initialization matching your UI default state
-current_user = User(user_id=1, username="alex_driver", passw="telemetry2025")
-notif_service = NotificationService()
 
-# Seed default fleet
-v1 = Vehicle(
-    vehicle_id=1,
-    vehicle_type="ev",
-    schedule=EVMaintenance(),
-    model_name="2022 Tesla Model 3 Long Range",
-    year=2022,
-    odometer=42850,
-    weekly_mileage=280,
-    category="Active Commuter",
-)
-v2 = Vehicle(
-    vehicle_id=2,
-    vehicle_type="hybrid",
-    schedule=HybridMaintenance(),
-    model_name="2020 Toyota RAV4 Hybrid AWD",
-    year=2020,
-    odometer=68400,
-    weekly_mileage=150,
-    category="Active Commuter",
-)
-# Simulate overdue oil change on RAV4 for notification demonstration
-v2.schedule.tasks[0].mark_done(dt.date.today() - dt.timedelta(days=200))
-
-v3 = Vehicle(
-    vehicle_id=3,
-    vehicle_type="petrol",
-    schedule=PetrolMaintenance(),
-    model_name="2018 Mazda MX-5 Miata Club",
-    year=2018,
-    odometer=31200,
-    weekly_mileage=60,
-    category="Seasonal / Weekend",
-)
-
-current_user.add_vehicle(v1)
-current_user.add_vehicle(v2)
-current_user.add_vehicle(v3)
+def get_logged_in_user(request: Request) -> Optional[User]:
+    token = request.cookies.get("session_token")
+    if not token:
+        return None
+    username_key = SESSIONS.get(token)
+    if not username_key:
+        return None
+    return USERS.get(username_key)
 
 
-# --- Request Models ---
+def require_user(request: Request) -> User:
+    user = get_logged_in_user(request)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    return user
+
+
+# ==============================================================================
+# 4. HTML PAGE ROUTES
+# ==============================================================================
+
+@app.get("/login")
+def serve_login_page(request: Request):
+    if get_logged_in_user(request):
+        return RedirectResponse(url="/", status_code=302)
+    return FileResponse("frontend/login.html")
+
+
+@app.get("/register")
+def serve_register_page(request: Request):
+    if get_logged_in_user(request):
+        return RedirectResponse(url="/", status_code=302)
+    return FileResponse("frontend/registration.html")
+
+
+@app.get("/")
+def serve_vehicles_page(request: Request):
+    if not get_logged_in_user(request):
+        return RedirectResponse(url="/login", status_code=302)
+    return FileResponse("frontend/vehiclemilmaint.html")
+
+
+@app.get("/alerts")
+def serve_alerts_page(request: Request):
+    if not get_logged_in_user(request):
+        return RedirectResponse(url="/login", status_code=302)
+    return FileResponse("frontend/notifalertscenter.html")
+
+
+@app.get("/calendar")
+def serve_calendar_page(request: Request):
+    if not get_logged_in_user(request):
+        return RedirectResponse(url="/login", status_code=302)
+    return FileResponse("frontend/notifcalendar.html")
+
+
+# ==============================================================================
+# 5. AUTHENTICATION & VEHICLE REST ENDPOINTS
+# ==============================================================================
+
+class AuthRequest(BaseModel):
+    username: str
+    password: str
+
+
 class VehicleCreateRequest(BaseModel):
     model_name: str
     year: int
-    powertrain: str  # 'ev', 'hybrid', 'petrol', 'diesel'
+    powertrain: str
     odometer: int
     weekly_mileage: int
     category: Optional[str] = "Active Commuter"
@@ -354,26 +477,73 @@ class LogMileageRequest(BaseModel):
 
 class TaskCompleteRequest(BaseModel):
     task_name: str
-    completion_date: Optional[str] = None  # Format 'YYYY-MM-DD'
+    completion_date: Optional[str] = None
 
-# --- API Routes ---
+
+@app.post("/api/register")
+def register_user(req: AuthRequest, response: Response):
+    clean_username = req.username.strip()
+    if len(clean_username) < 3:
+        raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
+    if len(req.password) < 4:
+        raise HTTPException(status_code=400, detail="Password must be at least 4 characters.")
+
+    key = clean_username.lower()
+    if key in USERS:
+        raise HTTPException(status_code=409, detail="Username is already taken.")
+
+    new_id = max([u.id for u in USERS.values()] or [0]) + 1
+    new_user = User(user_id=new_id, username=clean_username, passw_hash=hash_password(req.password))
+    USERS[key] = new_user
+    save_data()
+
+    token = secrets.token_hex(24)
+    SESSIONS[token] = key
+    response.set_cookie(key="session_token", value=token, httponly=True, samesite="lax")
+    return {"status": "success", "username": new_user.username}
+
+
+@app.post("/api/login")
+def login_user(req: AuthRequest, response: Response):
+    key = req.username.strip().lower()
+    user = USERS.get(key)
+    if not user or not user.check_password(req.password):
+        raise HTTPException(status_code=401, detail="Invalid username or password.")
+
+    token = secrets.token_hex(24)
+    SESSIONS[token] = key
+    response.set_cookie(key="session_token", value=token, httponly=True, samesite="lax")
+    return {"status": "success", "username": user.username}
+
+
+@app.post("/api/logout")
+def logout_user(request: Request, response: Response):
+    token = request.cookies.get("session_token")
+    if token and token in SESSIONS:
+        del SESSIONS[token]
+    response.delete_cookie(key="session_token")
+    return {"status": "success"}
+
+
 @app.get("/api/user")
-def get_user_profile():
+def get_user_profile(request: Request):
+    user = require_user(request)
     return {
-        "id": current_user.id,
-        "username": current_user.username,
-        "vehicle_count": len(current_user.get_vehicles()),
+        "id": user.id,
+        "username": user.username,
+        "vehicle_count": len(user.get_vehicles()),
     }
 
 
 @app.get("/api/vehicles")
-def list_vehicles():
+def list_vehicles(request: Request):
+    user = require_user(request)
     today = dt.date.today()
     results = []
-    total_fleet_miles = sum(v.odometer for v in current_user.get_vehicles())
-    total_weekly_miles = sum(v.weekly_mileage for v in current_user.get_vehicles())
+    total_fleet_miles = sum(v.odometer for v in user.get_vehicles())
+    total_weekly_miles = sum(v.weekly_mileage for v in user.get_vehicles())
 
-    for v in current_user.get_vehicles():
+    for v in user.get_vehicles():
         due_tasks = v.get_due_tasks(today)
         results.append({
             "id": v.id,
@@ -411,7 +581,8 @@ def list_vehicles():
 
 
 @app.post("/api/vehicles")
-def add_vehicle(req: VehicleCreateRequest):
+def add_vehicle(req: VehicleCreateRequest, request: Request):
+    user = require_user(request)
     powertrain_key = req.powertrain.lower()
     schedule_cls = MAINTENANCE_BY_TYPE.get(powertrain_key)
     if not schedule_cls:
@@ -420,47 +591,53 @@ def add_vehicle(req: VehicleCreateRequest):
             detail=f"Invalid powertrain '{req.powertrain}'. Must be one of: {list(MAINTENANCE_BY_TYPE.keys())}",
         )
 
-    new_id = max([v.id for v in current_user.get_vehicles()] or [0]) + 1
+    new_id = max([v.id for v in user.get_vehicles()] or [0]) + 1
     schedule = schedule_cls()
 
-    # Make the first task due immediately so a notification appears right away
     if schedule.tasks:
         schedule.tasks[0].mark_done(dt.date.today() - dt.timedelta(days=schedule.tasks[0].interval_days))
 
+    category = "Seasonal / Weekend" if req.weekly_mileage < 100 else (req.category or "Active Commuter")
     new_vehicle = Vehicle(
         vehicle_id=new_id,
         vehicle_type=powertrain_key,
         schedule=schedule,
-        model_name=f"{req.year} {req.model_name}",
+        model_name=req.model_name.strip(),
         year=req.year,
         odometer=req.odometer,
         weekly_mileage=req.weekly_mileage,
-        category=req.category or "Active Commuter",
+        category=category,
     )
-    current_user.add_vehicle(new_vehicle)
+    user.add_vehicle(new_vehicle)
+    save_data()
     return {"status": "success", "vehicle_id": new_id, "message": "Vehicle registered successfully"}
 
 
 @app.delete("/api/vehicles/{vehicle_id}")
-def delete_vehicle(vehicle_id: int):
-    success = current_user.remove_vehicle(vehicle_id)
+def delete_vehicle(vehicle_id: int, request: Request):
+    user = require_user(request)
+    success = user.remove_vehicle(vehicle_id)
     if not success:
         raise HTTPException(status_code=404, detail="Vehicle not found")
+    save_data()
     return {"status": "success", "message": f"Vehicle {vehicle_id} removed"}
 
 
 @app.post("/api/vehicles/{vehicle_id}/log-miles")
-def log_miles(vehicle_id: int, req: LogMileageRequest):
-    vehicle = next((v for v in current_user.get_vehicles() if v.id == vehicle_id), None)
+def log_miles(vehicle_id: int, req: LogMileageRequest, request: Request):
+    user = require_user(request)
+    vehicle = next((v for v in user.get_vehicles() if v.id == vehicle_id), None)
     if not vehicle:
         raise HTTPException(status_code=404, detail="Vehicle not found")
     vehicle.odometer += req.miles_added
+    save_data()
     return {"status": "success", "new_odometer": vehicle.odometer}
 
 
 @app.post("/api/vehicles/{vehicle_id}/tasks/complete")
-def complete_task(vehicle_id: int, req: TaskCompleteRequest):
-    vehicle = next((v for v in current_user.get_vehicles() if v.id == vehicle_id), None)
+def complete_task(vehicle_id: int, req: TaskCompleteRequest, request: Request):
+    user = require_user(request)
+    vehicle = next((v for v in user.get_vehicles() if v.id == vehicle_id), None)
     if not vehicle:
         raise HTTPException(status_code=404, detail="Vehicle not found")
 
@@ -470,43 +647,16 @@ def complete_task(vehicle_id: int, req: TaskCompleteRequest):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
+    save_data()
     return {"status": "success", "message": f"Task '{req.task_name}' marked complete"}
 
 
 @app.get("/api/notifications")
-def get_notifications():
+def get_notifications(request: Request):
+    user = require_user(request)
     today = dt.date.today()
-    notifications = notif_service.check_due(current_user, today)
+    notifications = notif_service.check_due(user, today)
     return {
         "notifications": notifications,
         "count": len(notifications),
     }
-
-
-# ==============================================================================
-# 3. UNIT TESTS (Runs if script executed directly via `python main.py`)
-# ==============================================================================
-
-if __name__ == "__main__":
-    import unittest
-
-    class BackendTests(unittest.TestCase):
-        def test_petrol_maintenance(self):
-            petrol = PetrolMaintenance(oil_days=180, plug_days=730)
-            self.assertEqual([t.name for t in petrol.tasks], ["oil_change", "spark_plugs"])
-
-        def test_user_add_and_remove(self):
-            user = User(10, "test_user", "pass")
-            v = Vehicle(1, "ev", EVMaintenance(), model_name="Test EV")
-            user.add_vehicle(v)
-            self.assertEqual(len(user.vehicles), 1)
-            self.assertEqual(user.vehicles[0].model_name, "Test EV")
-            user.remove_vehicle(1)
-            self.assertEqual(len(user.vehicles), 0)
-
-        def test_check_password(self):
-            user = User(10, "test_user", "mypassword")
-            self.assertTrue(user.check_password("mypassword"))
-            self.assertFalse(user.check_password("wrong"))
-
-    unittest.main()

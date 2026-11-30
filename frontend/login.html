@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>Login — My Car Maintenance</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    @layer base { html, body { width: 100vw; min-height: 100vh; margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary-fixed-dim": "#4edea3", "surface-container-high": "#222a3e", "on-error-container": "#ffdad6",
+            "on-tertiary-fixed-variant": "#005236", "surface-container": "#171f33", "on-primary-fixed-variant": "#004f58",
+            "inverse-surface": "#dbe2fd", "outline": "#849396", "primary-fixed-dim": "#00daf3",
+            "secondary-container": "#0566d9", "surface-container-low": "#131b2e", "surface-bright": "#31394d",
+            "on-primary-container": "#006f7c", "surface-dim": "#0b1326", "surface-container-lowest": "#060d20",
+            "secondary-fixed": "#d8e2ff", "on-tertiary-fixed": "#002113", "on-secondary-fixed-variant": "#004395",
+            "inverse-on-surface": "#283044", "error-container": "#93000a", "inverse-primary": "#006875",
+            "on-tertiary": "#003824", "surface-variant": "#2d3449", "tertiary-container": "#5be9ad",
+            "on-error": "#690005", "primary-fixed": "#9cf0ff", "primary-container": "#9cf0ff",
+            "surface-tint": "#00daf3", "on-secondary": "#002e6a", "secondary-fixed-dim": "#adc6ff",
+            "on-primary-fixed": "#001f24", "on-background": "#dbe2fd", "on-primary": "#00363d",
+            "primary": "#c3f5ff", "on-secondary-fixed": "#001a42", "on-tertiary-container": "#12724f",
+            "on-surface-variant": "#bac9cc", "error": "#ffb4ab", "on-surface": "#dae2fd",
+            "surface-container-highest": "#2d3449", "surface": "#0b1326", "outline-variant": "#40484a",
+            "tertiary": "#a8ffd2", "secondary": "#adc6ff", "tertiary-fixed": "#9ef4c8",
+            "background": "#0b1326", "on-secondary-container": "#e6ecff"
+          },
+          borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+          spacing: {
+            "margin": "1rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-lg": "1.5rem",
+            "gutter": "1.25rem", "space-sm": "0.5rem", "margin-tablet": "1.5rem", "space-xs": "0.25rem",
+            "space-md": "1rem", "space-xl": "2rem", "space-2xl": "3rem"
+          },
+          fontFamily: {
+            "headline-lg-mobile": ["Plus Jakarta Sans"], "label-sm": ["JetBrains Mono"], "headline-sm": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Plus Jakarta Sans"], "telemetry-metric": ["JetBrains Mono"], "title-md": ["Plus Jakarta Sans"],
+            "label-md": ["JetBrains Mono"], "body-md": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-lg-mobile": ["24px", { lineHeight: "32px", letterSpacing: "0em", fontWeight: "600" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "500" }],
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface antialiased flex flex-col min-h-screen">
+  <!-- Top Bar -->
+  <header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)] border-b border-outline-variant/30">
+    <div class="flex items-center justify-between px-margin py-3 w-full max-w-6xl mx-auto">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary-fixed-dim text-[26px]">directions_car</span>
+        <span class="font-title-md text-title-md text-primary tracking-tight">My Car Maintenance</span>
+      </div>
+      <a href="/register" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-transparent text-primary hover:bg-primary-container/20 border border-primary/30 transition-colors font-label-md text-label-md uppercase tracking-widest">
+        <span>REGISTER</span>
+        <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Centered Login Card -->
+  <main class="flex-1 flex flex-col items-center justify-center w-full pt-20 pb-10 px-margin bg-surface">
+    <div class="w-full max-w-md space-y-space-md">
+      <div class="flex flex-col gap-1">
+        <span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Driver Portal</span>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface uppercase tracking-tight">Sign In</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Log in to view your garage, mileage logs, and service alerts.</p>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="login-error" class="hidden p-3 rounded-lg bg-error-container/40 border border-error/50 text-error font-body-sm text-body-sm flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">error</span>
+        <span id="login-error-text">Invalid credentials.</span>
+      </div>
+
+      <section class="bg-surface-container p-space-lg rounded-xl space-y-space-md shadow-xl border border-outline-variant/20">
+        <form class="space-y-space-md" id="login-form">
+          <!-- Username -->
+          <div class="space-y-1.5">
+            <label class="font-label-sm text-label-sm text-on-surface-variant uppercase" for="operator-id">Username</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-[18px] text-outline">person</span>
+              <input class="w-full bg-surface-container-lowest text-on-surface font-label-md text-label-md py-2.5 pl-10 pr-3 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-fixed-dim focus:bg-surface-container-high transition-colors" id="operator-id" placeholder="Enter username" required type="text">
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="space-y-1.5">
+            <label class="font-label-sm text-label-sm text-on-surface-variant uppercase" for="access-key">Password</label>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-[18px] text-outline">lock</span>
+              <input class="w-full bg-surface-container-lowest text-on-surface font-label-md text-label-md py-2.5 pl-10 pr-10 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-fixed-dim focus:bg-surface-container-high tracking-widest" id="access-key" placeholder="Enter password" required type="password">
+              <button class="absolute right-3 text-on-surface-variant hover:text-primary flex items-center" onclick="togglePassVisibility()" type="button" title="Show/Hide Password">
+                <span id="pass-icon" class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button class="w-full bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md font-bold uppercase py-3 rounded-lg flex items-center justify-center gap-2 shadow-lg shadow-primary-container/20 active:scale-[0.98] transition-all" id="btn-submit" type="submit">
+            <span>Login</span>
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="pt-2 border-t border-outline-variant/20 flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+          <span>Don't have an account?</span>
+          <a href="/register" class="text-primary hover:underline font-semibold">Create Account</a>
+        </div>
+      </section>
+
+      <p class="text-center font-label-sm text-[11px] text-outline">
+        Demo account: <span class="text-on-surface-variant">alex_driver</span> / <span class="text-on-surface-variant">telemetry2025</span>
+      </p>
+    </div>
+  </main>
+
+  <script>
+    function togglePassVisibility() {
+      const input = document.getElementById('access-key');
+      const icon = document.getElementById('pass-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.innerText = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.innerText = 'visibility';
+      }
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-submit');
+      const errorBox = document.getElementById('login-error');
+      const errorText = document.getElementById('login-error-text');
+      const originalHTML = btn.innerHTML;
+
+      errorBox.classList.add('hidden');
+      btn.innerHTML = `<span class="inline-block w-4 h-4 border-2 border-on-primary-container border-t-transparent rounded-full animate-spin"></span><span>SIGNING IN...</span>`;
+      btn.disabled = true;
+
+      const username = document.getElementById('operator-id').value.trim();
+      const password = document.getElementById('access-key').value;
+
+      try {
+        const res = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        if (res.ok) {
+          btn.innerHTML = `<span class="material-symbols-outlined text-[18px]">lock_open</span><span>ACCESS GRANTED</span>`;
+          btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          btn.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 400);
+        } else {
+          const data = await res.json();
+          errorText.textContent = data.detail || 'Invalid username or password.';
+          errorBox.classList.remove('hidden');
+          btn.innerHTML = originalHTML;
+          btn.disabled = false;
+        }
+      } catch (err) {
+        errorText.textContent = 'Unable to reach server.';
+        errorBox.classList.remove('hidden');
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
