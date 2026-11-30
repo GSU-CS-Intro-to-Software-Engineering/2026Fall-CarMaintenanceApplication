@@ -67,6 +67,29 @@
               "reminders_on": true
             }
           ]
+        },
+        {
+          "id": 4,
+          "type": "petrol",
+          "model_name": "Chevrolet Equinox",
+          "year": 2021,
+          "odometer": 120000,
+          "weekly_mileage": 150,
+          "category": "Active Commuter",
+          "tasks": [
+            {
+              "name": "oil_change",
+              "interval_days": 180,
+              "last_done": "2026-06-03",
+              "reminders_on": true
+            },
+            {
+              "name": "spark_plugs",
+              "interval_days": 730,
+              "last_done": "2026-11-30",
+              "reminders_on": true
+            }
+          ]
         }
       ]
     },
@@ -117,6 +140,30 @@
               "name": "spark_plugs",
               "interval_days": 730,
               "last_done": "2026-11-30",
+              "reminders_on": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "username": "bobby23",
+      "passw_hash": "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+      "vehicles": [
+        {
+          "id": 1,
+          "type": "ev",
+          "model_name": "BMW iX",
+          "year": 2026,
+          "odometer": 1000,
+          "weekly_mileage": 190,
+          "category": "Active Commuter",
+          "tasks": [
+            {
+              "name": "battery_check",
+              "interval_days": 365,
+              "last_done": "2025-11-30",
               "reminders_on": true
             }
           ]
