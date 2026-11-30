@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Notifications — My Car Maintenance</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    @layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#2d3449", "outline-variant": "#3b494c", "secondary-fixed": "#d8e2ff",
+            "surface-container": "#171f33", "on-tertiary": "#003824", "error-container": "#93000a",
+            "on-primary-container": "#00626e", "surface-container-lowest": "#060e20", "on-tertiary-fixed": "#002113",
+            "inverse-primary": "#006875", "tertiary-fixed": "#6ffbbe", "on-surface": "#dae2fd",
+            "secondary-container": "#0566d9", "on-primary": "#00363d", "inverse-surface": "#dae2fd",
+            "on-secondary": "#002e6a", "surface": "#0b1326", "error": "#ffb4ab", "surface-dim": "#0b1326",
+            "surface-container-highest": "#2d3449", "on-primary-fixed": "#001f24", "on-secondary-container": "#e6ecff",
+            "primary": "#c3f5ff", "surface-container-low": "#131b2e", "on-tertiary-container": "#006645",
+            "secondary-fixed-dim": "#adc6ff", "surface-bright": "#31394d", "secondary": "#adc6ff",
+            "primary-fixed": "#9cf0ff", "tertiary-container": "#5be9ad", "outline": "#849396",
+            "on-tertiary-fixed-variant": "#005236", "tertiary-fixed-dim": "#4edea3", "surface-container-high": "#222a3d",
+            "on-background": "#dae2fd", "background": "#0b1326", "on-error": "#690005",
+            "primary-fixed-dim": "#00daf3", "inverse-on-surface": "#283044", "on-secondary-fixed-variant": "#004395",
+            "primary-container": "#00e5ff", "on-surface-variant": "#bac9cc", "surface-tint": "#00daf3",
+            "on-primary-fixed-variant": "#004f58", "tertiary": "#a8ffd2", "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#001a42"
+          },
+          borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+          spacing: {
+            "space-md": "1rem", "space-lg": "1.5rem", "gutter": "1.25rem", "space-xl": "2rem",
+            "space-2xl": "3rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"], "telemetry-metric": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"], "label-md": ["JetBrains Mono"], "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "500" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen">
+  <!-- Top Header -->
+  <header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="w-full h-full px-gutter-desktop flex items-center justify-between">
+      <a href="/" class="flex items-center gap-space-sm">
+        <span class="material-symbols-outlined text-primary-container text-[28px]">directions_car</span>
+        <span class="font-title-md text-title-md text-primary tracking-tight">My Car Maintenance</span>
+      </a>
+      <div class="flex items-center gap-space-md">
+        <a class="relative p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" href="/alerts" title="Notification Center">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span id="header-badge" class="hidden absolute top-0.5 right-0.5 px-1.5 py-0.2 bg-error text-on-error font-label-sm text-[10px] font-bold rounded-full ring-2 ring-surface-container-lowest">0</span>
+        </a>
+        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant/20">
+          <div id="header-initials" class="w-7 h-7 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary text-xs font-bold font-label-sm">AD</div>
+          <span id="header-username" class="font-title-md text-[13px] text-on-surface font-semibold">user</span>
+          <button onclick="logoutUser()" class="ml-1 pl-2 border-l border-outline-variant/30 text-on-surface-variant hover:text-error font-label-sm text-[11px] uppercase flex items-center gap-1 transition-colors" title="Sign Out" type="button">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Bar (shown below lg) -->
+  <nav class="lg:hidden fixed top-16 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30 px-gutter-desktop py-2 flex items-center gap-2">
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center text-on-surface-variant hover:text-on-surface font-label-sm text-xs uppercase" href="/">Fleet</a>
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center bg-surface-container-high text-primary font-label-sm text-xs font-bold uppercase" href="/alerts">Notifications</a>
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center text-on-surface-variant hover:text-on-surface font-label-sm text-xs uppercase" href="/calendar">Calendar</a>
+  </nav>
+
+  <!-- Left Sidebar -->
+  <aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-40 hidden lg:flex flex-col justify-between p-space-md">
+    <div class="flex flex-col gap-space-lg">
+      <div>
+        <p class="font-label-sm text-label-sm uppercase text-outline px-space-sm mb-space-xs">Telemetry Hub</p>
+        <nav class="flex flex-col gap-1">
+          <a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" href="/">
+            <span class="material-symbols-outlined text-[20px]">directions_car</span>
+            <span class="font-body-md text-body-md">Vehicle Fleet</span>
+          </a>
+          <a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors bg-surface-container-high text-primary font-title-md" href="/alerts">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="font-body-md text-body-md flex-1">Notifications</span>
+            <span id="sidebar-due-badge" class="px-1.5 py-0.5 rounded-full bg-error-container text-error font-label-sm text-[10px] font-bold">0 Due</span>
+          </a>
+          <a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" href="/calendar">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span class="font-body-md text-body-md">Calendar</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="px-space-sm pt-space-xs">
+        <div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-[11px] text-outline">User Context</span>
+            <span class="font-label-sm text-[10px] px-1.5 py-0.5 rounded bg-tertiary-container/20 text-tertiary">Active</span>
+          </div>
+          <div id="sidebar-username" class="font-title-md text-sm text-on-surface font-semibold truncate">user</div>
+          <div id="sidebar-vehicle-count" class="text-[11px] text-on-surface-variant font-label-sm">Loading fleet...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="w-full lg:pl-64">
+    <main class="w-full pt-32 lg:pt-24 pb-space-lg bg-surface min-h-[calc(100vh-4rem)] px-gutter-desktop">
+      <div class="flex flex-col w-full">
+        <!-- Toast Banner -->
+        <div class="hidden fixed bottom-6 right-6 z-50 px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary shadow-2xl flex items-center gap-space-sm border border-primary/20 backdrop-blur-md" id="status-toast">
+          <span class="material-symbols-outlined text-[20px] text-primary-container">check_circle</span>
+          <span class="font-body-sm text-body-sm font-medium" id="toast-message">Updated.</span>
+        </div>
+
+        <!-- Header Card -->
+        <div class="rounded-xl bg-surface-container-low p-space-lg mb-space-lg shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Notifications</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Review and complete scheduled maintenance tasks across your vehicles.</p>
+          </div>
+          <button class="flex items-center justify-center gap-2 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary font-title-md text-body-md font-bold transition-all hover:bg-primary-fixed shadow-md active:scale-95" onclick="markAllDueDone()">
+            <span class="material-symbols-outlined text-[20px]">done_all</span>
+            <span>Complete All Due</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Filter & Search Toolbar -->
+        <div class="p-space-md rounded-xl bg-surface-container-low shadow-sm mb-space-lg flex flex-col lg:flex-row items-center justify-between gap-space-md">
+          <div class="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto p-1 bg-surface-container-lowest rounded-lg">
+            <button class="filter-tab px-3.5 py-1.5 rounded-lg text-primary bg-surface-container-high font-title-md text-body-sm font-semibold transition-colors flex items-center gap-2" onclick="setFilter('all', this)">
+              <span>All</span>
+              <span id="count-all" class="px-1.5 py-0.2 rounded-full bg-primary/20 text-primary font-label-sm text-[10px]">0</span>
+            </button>
+            <button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-2" onclick="setFilter('urgent', this)">
+              <span>Due Now</span>
+              <span id="count-urgent" class="px-1.5 py-0.2 rounded-full bg-error-container/50 text-error font-label-sm text-[10px] font-bold">0</span>
+            </button>
+            <button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-2" onclick="setFilter('upcoming', this)">
+              <span>Upcoming</span>
+              <span id="count-upcoming" class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">0</span>
+            </button>
+            <button class="filter-tab px-3.5 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-title-md text-body-sm transition-colors flex items-center gap-2" onclick="setFilter('resolved', this)">
+              <span>Resolved</span>
+              <span id="count-resolved" class="px-1.5 py-0.2 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-[10px]">0</span>
+            </button>
+          </div>
+          <div class="relative w-full sm:w-80">
+            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline">search</span>
+            <input class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container" id="search-input" oninput="applyFilters()" placeholder="Search vehicle or task..." type="text">
+          </div>
+        </div>
+
+        <!-- Live Notification Cards Container -->
+        <div class="flex flex-col gap-space-md" id="notifications-stream"></div>
+
+        <!-- Bottom Back Banner -->
+        <div class="mt-space-2xl pt-space-lg border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-space-md pb-space-lg">
+          <div class="flex items-center gap-space-sm">
+            <div class="w-10 h-10 rounded-lg bg-surface-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]">garage_home</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-title-md text-body-md text-on-surface font-semibold">Done reviewing maintenance alerts?</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant">Return to the garage to add vehicles or log odometer readings.</span>
+            </div>
+          </div>
+          <a class="px-space-lg py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-bright text-primary font-title-md text-title-md font-bold transition-all flex items-center gap-2 shadow-sm whitespace-nowrap active:scale-95" href="/">
+            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+            <span>Back to Vehicle Fleet</span>
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let allAlertItems = [];
+    let resolvedItems = [];
+    let currentFilter = 'all';
+    let currentUsername = '';
+
+    function getResolvedStorageKey() {
+      return `resolved_tasks_${currentUsername}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('status-toast');
+      document.getElementById('toast-message').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    async function loadAlerts() {
+      const [vehiclesRes, userRes] = await Promise.all([
+        fetch('/api/vehicles'),
+        fetch('/api/user')
+      ]);
+      const vehiclesData = await vehiclesRes.json();
+      const userData = await userRes.json();
+
+      currentUsername = userData.username;
+      resolvedItems = JSON.parse(localStorage.getItem(getResolvedStorageKey()) || '[]');
+
+      document.getElementById('header-username').textContent = userData.username;
+      document.getElementById('header-initials').textContent = userData.username.slice(0, 2).toUpperCase();
+      document.getElementById('sidebar-username').textContent = userData.username;
+      document.getElementById('sidebar-vehicle-count').textContent = `${userData.vehicle_count} Vehicles Registered`;
+
+      allAlertItems = [];
+      vehiclesData.vehicles.forEach(v => {
+        v.tasks.forEach(t => {
+          allAlertItems.push({
+            vehicle_id: v.id,
+            vehicle_name: v.model_name,
+            task_name: t.name,
+            task_title: t.title,
+            interval_days: t.interval_days,
+            last_done: t.last_done,
+            next_due: t.next_due,
+            category: t.is_due ? 'urgent' : 'upcoming'
+          });
+        });
+      });
+
+      allAlertItems.sort((a, b) => (a.category === b.category ? a.next_due.localeCompare(b.next_due) : a.category === 'urgent' ? -1 : 1));
+
+      const dueCount = allAlertItems.filter(i => i.category === 'urgent').length;
+      const upcomingCount = allAlertItems.filter(i => i.category === 'upcoming').length;
+      const resolvedCount = resolvedItems.length;
+
+      document.getElementById('count-all').textContent = allAlertItems.length + resolvedCount;
+      document.getElementById('count-urgent').textContent = dueCount;
+      document.getElementById('count-upcoming').textContent = upcomingCount;
+      document.getElementById('count-resolved').textContent = resolvedCount;
+      document.getElementById('sidebar-due-badge').textContent = `${dueCount} Due`;
+
+      const headerBadge = document.getElementById('header-badge');
+      if (dueCount > 0) {
+        headerBadge.textContent = dueCount;
+        headerBadge.classList.remove('hidden');
+      } else {
+        headerBadge.classList.add('hidden');
+      }
+
+      renderAlerts();
+    }
+
+    function setFilter(category, btn) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-tab').forEach(b => {
+        b.classList.remove('bg-surface-container-high', 'text-primary', 'font-semibold');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-surface-container-high', 'text-primary', 'font-semibold');
+      btn.classList.remove('text-on-surface-variant');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      renderAlerts();
+    }
+
+    function renderAlerts() {
+      const stream = document.getElementById('notifications-stream');
+      const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+
+      const combined = [...allAlertItems, ...resolvedItems];
+      const filtered = combined.filter(item => {
+        const matchesTab = currentFilter === 'all' || item.category === currentFilter;
+        const matchesSearch =
+          !searchTerm ||
+          item.vehicle_name.toLowerCase().includes(searchTerm) ||
+          item.task_title.toLowerCase().includes(searchTerm);
+        return matchesTab && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        stream.innerHTML = `
+          <div class="p-space-lg rounded-xl bg-surface-container-low text-on-surface-variant text-center">
+            No matching maintenance notifications found.
+          </div>`;
+        return;
+      }
+
+      stream.innerHTML = filtered.map(item => {
+        const isUrgent = item.category === 'urgent';
+        const isResolved = item.category === 'resolved';
+
+        if (isResolved) {
+          return `
+            <article class="p-space-lg rounded-xl bg-surface-container-lowest/80 opacity-80 hover:opacity-100 shadow-sm transition-all hover:bg-surface-container-low">
+              <div class="flex flex-col xl:flex-row gap-space-lg items-start xl:items-center justify-between">
+                <div class="flex items-start gap-space-md flex-1">
+                  <div class="w-12 h-12 rounded-xl bg-tertiary-container/10 text-tertiary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[26px]">verified</span>
+                  </div>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-full bg-tertiary-container/20 text-tertiary font-label-sm text-label-sm uppercase font-semibold">Resolved</span>
+                      <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">${item.vehicle_name}</span>
+                    </div>
+                    <h2 class="font-headline-sm text-headline-sm text-on-surface/90 font-medium mt-1">${item.task_title}</h2>
+                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+                      <span>Completed: <strong class="text-tertiary">${item.completed_date}</strong></span>
+                      <span class="text-outline">•</span>
+                      <span>Interval: <strong class="text-on-surface">${item.interval_days} days</strong></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }
+
+        return `
+          <article class="p-space-lg rounded-xl bg-surface-container-low shadow-sm transition-all hover:bg-surface-container">
+            <div class="flex flex-col xl:flex-row gap-space-lg items-start xl:items-center justify-between">
+              <div class="flex items-start gap-space-md flex-1">
+                <div class="w-12 h-12 rounded-xl ${isUrgent ? 'bg-error-container/20 text-error' : 'bg-secondary-container/20 text-secondary-fixed'} flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[26px]">${isUrgent ? 'warning' : 'event_upcoming'}</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${isUrgent
+                      ? `<span class="px-2 py-0.5 rounded-full bg-error-container text-error font-label-sm text-label-sm uppercase font-bold flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-error animate-ping"></span>Due Now</span>`
+                      : `<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm uppercase font-semibold">Upcoming</span>`
+                    }
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-container text-secondary font-label-sm text-label-sm">${item.vehicle_name}</span>
+                  </div>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-1">${item.task_title}</h2>
+                  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 pt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+                    <span>Interval: <strong class="text-on-surface">${item.interval_days} days</strong></span>
+                    <span class="text-outline">•</span>
+                    <span>Last Done: <strong class="text-on-surface">${item.last_done}</strong></span>
+                    <span class="text-outline">•</span>
+                    <span class="${isUrgent ? 'text-error font-semibold' : 'text-tertiary'}">Next Due: ${item.next_due}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-space-xs w-full xl:w-auto xl:justify-end border-t xl:border-t-0 pt-space-sm xl:pt-0 border-outline-variant/20">
+                <button class="px-space-md py-2.5 rounded-lg bg-primary-container hover:bg-primary-fixed text-on-primary font-title-md text-body-sm font-bold shadow transition-all active:scale-95 flex items-center gap-2 whitespace-nowrap" onclick="completeTask(${item.vehicle_id}, '${item.task_name}')">
+                  <span class="material-symbols-outlined text-[18px]">task_alt</span>
+                  <span>Mark Done</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function recordResolved(item) {
+      const todayStr = new Date().toISOString().split('T')[0];
+      resolvedItems.unshift({
+        vehicle_name: item.vehicle_name,
+        task_title: item.task_title,
+        interval_days: item.interval_days,
+        completed_date: todayStr,
+        category: 'resolved'
+      });
+      localStorage.setItem(getResolvedStorageKey(), JSON.stringify(resolvedItems));
+    }
+
+    async function completeTask(vehicleId, taskName) {
+      const item = allAlertItems.find(i => i.vehicle_id === vehicleId && i.task_name === taskName);
+      const res = await fetch(`/api/vehicles/${vehicleId}/tasks/complete`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ task_name: taskName })
+      });
+      if (res.ok) {
+        if (item) recordResolved(item);
+        showToast(`Marked "${item ? item.task_title : taskName}" complete!`);
+        await loadAlerts();
+      }
+    }
+
+    async function markAllDueDone() {
+      const dueItems = allAlertItems.filter(i => i.category === 'urgent');
+      if (dueItems.length === 0) {
+        showToast('No due tasks to complete.');
+        return;
+      }
+      for (const item of dueItems) {
+        await fetch(`/api/vehicles/${item.vehicle_id}/tasks/complete`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ task_name: item.task_name })
+        });
+        recordResolved(item);
+      }
+      showToast(`Completed ${dueItems.length} due maintenance task(s)!`);
+      await loadAlerts();
+    }
+
+    async function logoutUser() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+
+    loadAlerts();
+  </script>
+</body>
+</html>

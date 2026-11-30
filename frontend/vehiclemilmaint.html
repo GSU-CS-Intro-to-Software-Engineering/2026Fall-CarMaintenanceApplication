@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Vehicle Fleet — My Car Maintenance</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    @layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#2d3449", "outline-variant": "#3b494c", "secondary-fixed": "#d8e2ff",
+            "surface-container": "#171f33", "on-tertiary": "#003824", "error-container": "#93000a",
+            "on-primary-container": "#00626e", "surface-container-lowest": "#060e20", "on-tertiary-fixed": "#002113",
+            "inverse-primary": "#006875", "tertiary-fixed": "#6ffbbe", "on-surface": "#dae2fd",
+            "secondary-container": "#0566d9", "on-primary": "#00363d", "inverse-surface": "#dae2fd",
+            "on-secondary": "#002e6a", "surface": "#0b1326", "error": "#ffb4ab", "surface-dim": "#0b1326",
+            "surface-container-highest": "#2d3449", "on-primary-fixed": "#001f24", "on-secondary-container": "#e6ecff",
+            "primary": "#c3f5ff", "surface-container-low": "#131b2e", "on-tertiary-container": "#006645",
+            "secondary-fixed-dim": "#adc6ff", "surface-bright": "#31394d", "secondary": "#adc6ff",
+            "primary-fixed": "#9cf0ff", "tertiary-container": "#5be9ad", "outline": "#849396",
+            "on-tertiary-fixed-variant": "#005236", "tertiary-fixed-dim": "#4edea3", "surface-container-high": "#222a3d",
+            "on-background": "#dae2fd", "background": "#0b1326", "on-error": "#690005",
+            "primary-fixed-dim": "#00daf3", "inverse-on-surface": "#283044", "on-secondary-fixed-variant": "#004395",
+            "primary-container": "#00e5ff", "on-surface-variant": "#bac9cc", "surface-tint": "#00daf3",
+            "on-primary-fixed-variant": "#004f58", "tertiary": "#a8ffd2", "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#001a42"
+          },
+          borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+          spacing: {
+            "space-md": "1rem", "space-lg": "1.5rem", "gutter": "1.25rem", "space-xl": "2rem",
+            "space-2xl": "3rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"], "telemetry-metric": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"], "label-md": ["JetBrains Mono"], "display-lg-mobile": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "500" }],
+            "telemetry-metric": ["28px", { lineHeight: "32px", letterSpacing: "-0.03em", fontWeight: "700" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
+            "display-lg-mobile": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "700" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen">
+  <!-- Top Header -->
+  <header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="w-full h-full px-gutter-desktop flex items-center justify-between">
+      <a href="/" class="flex items-center gap-space-sm">
+        <span class="material-symbols-outlined text-primary-container text-[28px]">directions_car</span>
+        <span class="font-title-md text-title-md text-primary tracking-tight">My Car Maintenance</span>
+      </a>
+      <div class="flex items-center gap-space-md">
+        <a class="relative p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" href="/alerts" title="Notification Center">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span id="header-badge" class="hidden absolute top-0.5 right-0.5 px-1.5 py-0.2 bg-error text-on-error font-label-sm text-[10px] font-bold rounded-full ring-2 ring-surface-container-lowest">0</span>
+        </a>
+        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant/20">
+          <div id="header-initials" class="w-7 h-7 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary text-xs font-bold font-label-sm">AD</div>
+          <span id="header-username" class="font-title-md text-[13px] text-on-surface font-semibold">alex_driver</span>
+          <button onclick="logoutUser()" class="ml-1 pl-2 border-l border-outline-variant/30 text-on-surface-variant hover:text-error font-label-sm text-[11px] uppercase flex items-center gap-1 transition-colors" title="Sign Out" type="button">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Bar (shown below lg) -->
+  <nav class="lg:hidden fixed top-16 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30 px-gutter-desktop py-2 flex items-center gap-2">
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center bg-surface-container-high text-primary font-label-sm text-xs font-bold uppercase" href="/">Fleet</a>
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center text-on-surface-variant hover:text-on-surface font-label-sm text-xs uppercase" href="/alerts">Notifications</a>
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center text-on-surface-variant hover:text-on-surface font-label-sm text-xs uppercase" href="/calendar">Calendar</a>
+  </nav>
+
+  <!-- Left Sidebar -->
+  <aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-40 hidden lg:flex flex-col justify-between p-space-md">
+    <div class="flex flex-col gap-space-lg">
+      <div>
+        <p class="font-label-sm text-label-sm uppercase text-outline px-space-sm mb-space-xs">Telemetry Hub</p>
+        <nav class="flex flex-col gap-1">
+          <a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors bg-surface-container-high text-primary font-title-md" href="/">
+            <span class="material-symbols-outlined text-[20px]">directions_car</span>
+            <span class="font-body-md text-body-md">Vehicle Fleet</span>
+          </a>
+          <a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" href="/alerts">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="font-body-md text-body-md flex-1">Notifications</span>
+            <span id="sidebar-due-badge" class="px-1.5 py-0.5 rounded-full bg-error-container text-error font-label-sm text-[10px] font-bold">0 Due</span>
+          </a>
+          <a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" href="/calendar">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span class="font-body-md text-body-md">Calendar</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Dynamic User Context Box -->
+      <div class="px-space-sm pt-space-xs">
+        <div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-[11px] text-outline">User Context</span>
+            <span class="font-label-sm text-[10px] px-1.5 py-0.5 rounded bg-tertiary-container/20 text-tertiary">Active</span>
+          </div>
+          <div id="sidebar-username" class="font-title-md text-sm text-on-surface font-semibold truncate">alex_driver</div>
+          <div id="sidebar-vehicle-count" class="text-[11px] text-on-surface-variant font-label-sm">Loading fleet...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="w-full lg:pl-64">
+    <main class="w-full pt-24 bg-surface min-h-[calc(100vh-4rem)] px-gutter-desktop py-space-lg">
+      <div class="flex flex-col w-full pb-space-2xl gap-space-xl">
+        <!-- Toast Banner -->
+        <div class="hidden fixed bottom-6 right-6 z-50 px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary shadow-2xl flex items-center gap-space-sm border border-primary/20 backdrop-blur-md" id="status-toast">
+          <span class="material-symbols-outlined text-[20px] text-primary-container">check_circle</span>
+          <span class="font-body-sm text-body-sm font-medium" id="toast-message">Updated.</span>
+        </div>
+
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+          <div class="flex flex-col gap-space-xs">
+            <div class="flex items-center gap-space-sm">
+              <span class="text-primary font-label-sm text-label-sm uppercase tracking-wide">Fleet Overview</span>
+              <span class="text-outline font-label-sm text-label-sm">•</span>
+              <span id="header-active-vehicles" class="text-on-surface-variant font-label-sm text-label-sm">0 Active Vehicles</span>
+            </div>
+            <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight">My Cars &amp; Maintenance</h1>
+          </div>
+        </div>
+
+        <!-- Top Aggregate KPI Metric Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-space-md">
+          <div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col gap-1">
+            <div class="flex items-center justify-between text-outline mb-space-xs">
+              <span class="font-label-sm text-label-sm uppercase">Total Vehicles</span>
+              <span class="material-symbols-outlined text-primary text-[20px]">directions_car</span>
+            </div>
+            <div class="flex items-baseline gap-space-xs">
+              <span id="kpi-total-vehicles" class="font-telemetry-metric text-telemetry-metric text-on-surface">0</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">registered</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col gap-1">
+            <div class="flex items-center justify-between text-outline mb-space-xs">
+              <span class="font-label-sm text-label-sm uppercase">Total Fleet Mileage</span>
+              <span class="material-symbols-outlined text-primary-container text-[20px]">speed</span>
+            </div>
+            <div class="flex items-baseline gap-space-xs">
+              <span id="kpi-fleet-mileage" class="font-telemetry-metric text-telemetry-metric text-primary-container">0</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">mi</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col gap-1">
+            <div class="flex items-center justify-between text-outline mb-space-xs">
+              <span class="font-label-sm text-label-sm uppercase">Weekly Mileage</span>
+              <span class="material-symbols-outlined text-tertiary text-[20px]">timeline</span>
+            </div>
+            <div class="flex items-baseline gap-space-xs">
+              <span id="kpi-weekly-mileage" class="font-telemetry-metric text-telemetry-metric text-tertiary">0</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">mi / wk</span>
+            </div>
+          </div>
+          <div class="bg-surface-container-low p-space-md rounded-xl shadow-md flex flex-col gap-1">
+            <div class="flex items-center justify-between text-outline mb-space-xs">
+              <span class="font-label-sm text-label-sm uppercase">Pending Tasks</span>
+              <span class="material-symbols-outlined text-error text-[20px]">pending_actions</span>
+            </div>
+            <div class="flex items-baseline gap-space-xs">
+              <span id="kpi-pending-tasks" class="font-telemetry-metric text-telemetry-metric text-error">0</span>
+              <span class="font-label-sm text-label-sm text-error/80">due now</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12-Column Grid: Register Vehicle Form (5 cols) & Garage Fleet List (7 cols) -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+          <!-- LEFT COLUMN: Register Vehicle Form -->
+          <div class="xl:col-span-5 flex flex-col gap-space-lg">
+            <div class="bg-surface-container-low p-space-lg rounded-xl shadow-lg flex flex-col gap-space-md">
+              <div class="flex flex-col gap-space-xs">
+                <div class="flex items-center gap-space-xs">
+                  <span class="material-symbols-outlined text-primary-container text-[20px]">app_registration</span>
+                  <h2 class="font-headline-sm text-headline-sm text-on-surface">Register Vehicle</h2>
+                </div>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Select your vehicle's make, model, and year to set up its maintenance schedule.</p>
+              </div>
+
+              <form class="flex flex-col gap-space-md mt-space-xs" id="vehicle-intake-form">
+                <div class="flex flex-col gap-space-sm">
+                  <!-- Make, Model, Year Row -->
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+                    <!-- Make Dropdown -->
+                    <div class="flex flex-col gap-1">
+                      <label class="font-label-sm text-label-sm text-outline" for="car-make">Make</label>
+                      <div class="relative">
+                        <select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-sm py-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary-container transition-colors" id="car-make">
+                        </select>
+                        <span class="material-symbols-outlined absolute right-2 top-2.5 text-[18px] text-outline pointer-events-none">unfold_more</span>
+                      </div>
+                    </div>
+
+                    <!-- Model Dropdown -->
+                    <div class="flex flex-col gap-1">
+                      <label class="font-label-sm text-label-sm text-outline" for="car-model">Model</label>
+                      <div class="relative">
+                        <select class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-sm py-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary-container transition-colors" id="car-model">
+                        </select>
+                        <span class="material-symbols-outlined absolute right-2 top-2.5 text-[18px] text-outline pointer-events-none">unfold_more</span>
+                      </div>
+                    </div>
+
+                    <!-- Year Dropdown -->
+                    <div class="flex flex-col gap-1">
+                      <label class="font-label-sm text-label-sm text-outline" for="car-year">Year</label>
+                      <div class="relative">
+                        <select class="w-full bg-surface-container-lowest text-on-surface font-label-md text-label-md px-space-sm py-2 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-1 focus:ring-primary-container transition-colors" id="car-year">
+                        </select>
+                        <span class="material-symbols-outlined absolute right-2 top-2.5 text-[18px] text-outline pointer-events-none">unfold_more</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Custom Make / Model Fields (shown when "Other / Custom" is chosen) -->
+                  <div id="custom-vehicle-inputs" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-1">
+                    <div id="custom-make-wrap" class="hidden flex flex-col gap-1">
+                      <label class="font-label-sm text-label-sm text-outline" for="custom-make-input">Custom Make</label>
+                      <input id="custom-make-input" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-sm py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="e.g. Honda" type="text">
+                    </div>
+                    <div id="custom-model-wrap" class="flex flex-col gap-1 sm:col-span-2">
+                      <label class="font-label-sm text-label-sm text-outline" for="custom-model-input">Custom Model</label>
+                      <input id="custom-model-input" class="w-full bg-surface-container-lowest text-on-surface font-body-md text-body-md px-space-sm py-2 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="e.g. Civic EX" type="text">
+                    </div>
+                  </div>
+
+                  <!-- Powertrain Type -->
+                  <div class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                      <label class="font-label-sm text-label-sm text-outline">Powertrain Type</label>
+                      <span class="font-label-sm text-[10px] text-primary" id="schedule-preview-hint">Schedule: Battery Check (365 days)</span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1 p-1 bg-surface-container-lowest rounded-lg" id="vehicle-type-radios">
+                      <label class="flex items-center justify-center py-1.5 rounded text-center cursor-pointer transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container text-on-surface-variant hover:text-on-surface">
+                        <input checked="" class="sr-only" name="vehicle_type" type="radio" value="EV">
+                        <span class="font-label-sm text-label-sm uppercase font-semibold">EV</span>
+                      </label>
+                      <label class="flex items-center justify-center py-1.5 rounded text-center cursor-pointer transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container text-on-surface-variant hover:text-on-surface">
+                        <input class="sr-only" name="vehicle_type" type="radio" value="Hybrid">
+                        <span class="font-label-sm text-label-sm uppercase font-semibold">Hybrid</span>
+                      </label>
+                      <label class="flex items-center justify-center py-1.5 rounded text-center cursor-pointer transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container text-on-surface-variant hover:text-on-surface">
+                        <input class="sr-only" name="vehicle_type" type="radio" value="Petrol">
+                        <span class="font-label-sm text-label-sm uppercase font-semibold">Petrol</span>
+                      </label>
+                      <label class="flex items-center justify-center py-1.5 rounded text-center cursor-pointer transition-all has-[:checked]:bg-primary-container has-[:checked]:text-on-primary-container text-on-surface-variant hover:text-on-surface">
+                        <input class="sr-only" name="vehicle_type" type="radio" value="Diesel">
+                        <span class="font-label-sm text-label-sm uppercase font-semibold">Diesel</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Attached Service Schedule Preview -->
+                  <div class="p-space-sm bg-surface-container rounded-lg border border-outline-variant/30 flex flex-col gap-1.5 text-body-sm">
+                    <div class="flex items-center justify-between text-outline font-label-sm text-[11px] uppercase">
+                      <span class="font-label-sm text-[11px] text-on-surface-variant uppercase">Attached Service Schedule</span>
+                      <span class="material-symbols-outlined text-[15px] text-tertiary">verified</span>
+                    </div>
+                    <div class="font-label-sm text-[11px] text-on-surface flex flex-wrap gap-2" id="type-schedule-tasks"></div>
+                  </div>
+
+                  <!-- Odometer & Weekly Mileage (Starting at 0) -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+                    <div class="flex flex-col gap-1">
+                      <label class="font-label-sm text-label-sm text-outline" for="odometer-reading">Current Odometer (mi)</label>
+                      <input class="w-full bg-surface-container-lowest text-primary font-telemetry-metric text-telemetry-metric px-space-sm py-1 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container transition-colors" id="odometer-reading" min="0" type="number" value="0" required>
+                    </div>
+                    <div class="flex flex-col gap-1">
+                      <label class="font-label-sm text-label-sm text-outline" for="est-weekly-distance">Est. Weekly Mileage (mi)</label>
+                      <input class="w-full bg-surface-container-lowest text-on-surface font-telemetry-metric text-telemetry-metric px-space-sm py-1 rounded-lg focus:outline-none focus:ring-1 focus:ring-primary-container transition-colors" id="est-weekly-distance" min="0" type="number" value="0" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-end gap-space-sm pt-space-xs">
+                  <button id="clear-form-btn" class="px-space-md py-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-on-surface font-title-md text-title-md transition-colors" type="button">Clear</button>
+                  <button class="px-space-lg py-2.5 rounded-lg bg-primary-container text-on-primary-container font-title-md text-title-md shadow-[0_0_20px_rgba(0,229,255,0.35)] hover:shadow-[0_0_28px_rgba(0,229,255,0.6)] hover:bg-primary transition-all flex items-center gap-2" type="submit">
+                    <span class="material-symbols-outlined text-[18px]">add</span>Add Vehicle
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Garage Vehicles Card List -->
+          <div class="xl:col-span-7 flex flex-col gap-space-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+              <div class="flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-primary text-[22px]">garage</span>
+                <h2 class="font-headline-sm text-headline-sm text-on-surface">Your Garage &amp; Fleet Status</h2>
+              </div>
+
+              <!-- Functional Filter Tabs -->
+              <div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-lg">
+                <button onclick="setGarageFilter('all', this)" class="garage-filter-tab px-space-sm py-1 rounded bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold transition-colors" type="button">
+                  All Cars (<span id="filter-count-all">0</span>)
+                </button>
+                <button onclick="setGarageFilter('commuter', this)" class="garage-filter-tab px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+                  Active Commuters (<span id="filter-count-commuter">0</span>)
+                </button>
+                <button onclick="setGarageFilter('seasonal', this)" class="garage-filter-tab px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-colors" type="button">
+                  Seasonal (<span id="filter-count-seasonal">0</span>)
+                </button>
+              </div>
+            </div>
+
+            <div id="vehicle-list" class="flex flex-col gap-space-md"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let garageVehicles = [];
+    let currentGarageFilter = 'all';
+
+    function showToast(msg) {
+      const toast = document.getElementById('status-toast');
+      document.getElementById('toast-message').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    // Standard Make -> Models -> Default Powertrain Catalog
+    const vehicleCatalog = {
+      "Toyota": [
+        { model: "Camry", type: "Petrol" },
+        { model: "Corolla", type: "Petrol" },
+        { model: "RAV4", type: "Petrol" },
+        { model: "RAV4 Hybrid", type: "Hybrid" },
+        { model: "Prius", type: "Hybrid" },
+        { model: "Tacoma", type: "Petrol" },
+        { model: "Highlander", type: "Hybrid" }
+      ],
+      "Honda": [
+        { model: "Civic", type: "Petrol" },
+        { model: "Accord", type: "Petrol" },
+        { model: "Accord Hybrid", type: "Hybrid" },
+        { model: "CR-V", type: "Petrol" },
+        { model: "CR-V Hybrid", type: "Hybrid" },
+        { model: "Pilot", type: "Petrol" }
+      ],
+      "Ford": [
+        { model: "F-150", type: "Petrol" },
+        { model: "F-150 Lightning", type: "EV" },
+        { model: "Mustang", type: "Petrol" },
+        { model: "Mustang Mach-E", type: "EV" },
+        { model: "Escape Hybrid", type: "Hybrid" },
+        { model: "F-250 Super Duty", type: "Diesel" }
+      ],
+      "Tesla": [
+        { model: "Model 3", type: "EV" },
+        { model: "Model Y", type: "EV" },
+        { model: "Model S", type: "EV" },
+        { model: "Model X", type: "EV" },
+        { model: "Cybertruck", type: "EV" }
+      ],
+      "Chevrolet": [
+        { model: "Silverado 1500", type: "Petrol" },
+        { model: "Silverado 2500HD Duramax", type: "Diesel" },
+        { model: "Equinox", type: "Petrol" },
+        { model: "Equinox EV", type: "EV" },
+        { model: "Malibu", type: "Petrol" },
+        { model: "Bolt EV", type: "EV" }
+      ],
+      "BMW": [
+        { model: "3 Series", type: "Petrol" },
+        { model: "5 Series", type: "Petrol" },
+        { model: "X3", type: "Petrol" },
+        { model: "X5", type: "Petrol" },
+        { model: "i4", type: "EV" },
+        { model: "iX", type: "EV" }
+      ],
+      "Mazda": [
+        { model: "Mazda3", type: "Petrol" },
+        { model: "CX-5", type: "Petrol" },
+        { model: "CX-50", type: "Petrol" },
+        { model: "CX-90 PHEV", type: "Hybrid" },
+        { model: "MX-5 Miata", type: "Petrol" }
+      ],
+      "Volkswagen": [
+        { model: "Jetta", type: "Petrol" },
+        { model: "Golf GTI", type: "Petrol" },
+        { model: "Golf TDI", type: "Diesel" },
+        { model: "Tiguan", type: "Petrol" },
+        { model: "ID.4", type: "EV" }
+      ],
+      "Hyundai": [
+        { model: "Elantra", type: "Petrol" },
+        { model: "Sonata", type: "Petrol" },
+        { model: "Tucson Hybrid", type: "Hybrid" },
+        { model: "IONIQ 5", type: "EV" },
+        { model: "IONIQ 6", type: "EV" }
+      ],
+      "Subaru": [
+        { model: "Outback", type: "Petrol" },
+        { model: "Forester", type: "Petrol" },
+        { model: "Crosstrek", type: "Petrol" },
+        { model: "WRX", type: "Petrol" },
+        { model: "Solterra", type: "EV" }
+      ]
+    };
+
+    const maintenanceByType = {
+      'Petrol': [
+        { name: 'Oil Change', interval: '180 days' },
+        { name: 'Spark Plugs', interval: '730 days' }
+      ],
+      'Diesel': [
+        { name: 'Oil Change', interval: '180 days' },
+        { name: 'Fuel Filter', interval: '365 days' }
+      ],
+      'Hybrid': [
+        { name: 'Oil Change', interval: '180 days' },
+        { name: 'Battery Check', interval: '365 days' }
+      ],
+      'EV': [
+        { name: 'Battery Check', interval: '365 days' }
+      ]
+    };
+
+    const carMakeSelect = document.getElementById('car-make');
+    const carModelSelect = document.getElementById('car-model');
+    const carYearSelect = document.getElementById('car-year');
+    const customVehicleInputs = document.getElementById('custom-vehicle-inputs');
+    const customMakeWrap = document.getElementById('custom-make-wrap');
+    const customModelWrap = document.getElementById('custom-model-wrap');
+    const customMakeInput = document.getElementById('custom-make-input');
+    const customModelInput = document.getElementById('custom-model-input');
+    const odoInput = document.getElementById('odometer-reading');
+    const weeklyInput = document.getElementById('est-weekly-distance');
+    const typeScheduleContainer = document.getElementById('type-schedule-tasks');
+    const previewHint = document.getElementById('schedule-preview-hint');
+
+    function updateSchedulePreview(type) {
+      const tasks = maintenanceByType[type] || [];
+      previewHint.textContent = `Schedule: ${tasks.map(t => `${t.name} (${t.interval})`).join(', ')}`;
+      typeScheduleContainer.innerHTML = tasks.map(t =>
+        `<span class="px-2 py-0.5 rounded bg-surface-container-high border border-outline-variant/40 flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+          ${t.name} (${t.interval})
+        </span>`
+      ).join('');
+    }
+
+    function setPowertrainRadio(type) {
+      const radio = document.querySelector(`input[name="vehicle_type"][value="${type}"]`);
+      if (radio) {
+        radio.checked = true;
+        updateSchedulePreview(type);
+      }
+    }
+
+    function populateYears() {
+      const currentYear = 2026;
+      let options = '';
+      for (let y = currentYear; y >= 1990; y--) {
+        options += `<option value="${y}">${y}</option>`;
+      }
+      carYearSelect.innerHTML = options;
+      carYearSelect.value = '2024';
+    }
+
+    function populateMakes() {
+      const makes = Object.keys(vehicleCatalog);
+      carMakeSelect.innerHTML =
+        makes.map(m => `<option value="${m}">${m}</option>`).join('') +
+        `<option value="__custom__">Other Make...</option>`;
+    }
+
+    function populateModelsForMake(make) {
+      if (make === '__custom__') {
+        carModelSelect.innerHTML = `<option value="__custom__">Custom Model</option>`;
+        customVehicleInputs.classList.remove('hidden');
+        customMakeWrap.classList.remove('hidden');
+        customModelWrap.classList.remove('sm:col-span-2');
+        customMakeInput.required = true;
+        customModelInput.required = true;
+        return;
+      }
+
+      const models = vehicleCatalog[make] || [];
+      carModelSelect.innerHTML =
+        models.map(item => `<option value="${item.model}">${item.model}</option>`).join('') +
+        `<option value="__custom__">Other Model...</option>`;
+
+      handleModelSelection();
+    }
+
+    function handleModelSelection() {
+      const make = carMakeSelect.value;
+      const model = carModelSelect.value;
+
+      if (make === '__custom__') {
+        customVehicleInputs.classList.remove('hidden');
+        customMakeWrap.classList.remove('hidden');
+        customModelWrap.classList.remove('sm:col-span-2');
+        customMakeInput.required = true;
+        customModelInput.required = true;
+        return;
+      }
+
+      if (model === '__custom__') {
+        customVehicleInputs.classList.remove('hidden');
+        customMakeWrap.classList.add('hidden');
+        customModelWrap.classList.add('sm:col-span-2');
+        customMakeInput.required = false;
+        customModelInput.required = true;
+        customModelInput.focus();
+        return;
+      }
+
+      customVehicleInputs.classList.add('hidden');
+      customMakeInput.required = false;
+      customModelInput.required = false;
+
+      const match = (vehicleCatalog[make] || []).find(m => m.model === model);
+      if (match) {
+        setPowertrainRadio(match.type);
+      }
+    }
+
+    carMakeSelect.addEventListener('change', () => populateModelsForMake(carMakeSelect.value));
+    carModelSelect.addEventListener('change', handleModelSelection);
+
+    document.querySelectorAll('input[name="vehicle_type"]').forEach(radio => {
+      radio.addEventListener('change', (e) => updateSchedulePreview(e.target.value));
+    });
+
+    document.getElementById('clear-form-btn').addEventListener('click', () => {
+      carMakeSelect.selectedIndex = 0;
+      populateModelsForMake(carMakeSelect.value);
+      carYearSelect.value = '2024';
+      customMakeInput.value = '';
+      customModelInput.value = '';
+      odoInput.value = 0;
+      weeklyInput.value = 0;
+    });
+
+    // Initialize dropdowns cleanly with 0 mileage
+    populateYears();
+    populateMakes();
+    populateModelsForMake(carMakeSelect.value);
+
+    // Strip any accidental leading 4-digit year inside model_name so year never repeats
+    function formatVehicleHeading(year, rawName) {
+      const cleanName = String(rawName || '').replace(/^(19|20)\d{2}\s+/, '').trim();
+      return `${year} ${cleanName}`;
+    }
+
+    // Fetch live vehicles & user info
+    async function loadGarageData() {
+      const [vehiclesRes, userRes] = await Promise.all([
+        fetch('/api/vehicles'),
+        fetch('/api/user')
+      ]);
+      const data = await vehiclesRes.json();
+      const userData = await userRes.json();
+
+      garageVehicles = data.vehicles;
+
+      // Update KPI metrics
+      document.getElementById('kpi-total-vehicles').textContent = data.summary.total_vehicles;
+      document.getElementById('kpi-fleet-mileage').textContent = data.summary.total_fleet_mileage.toLocaleString();
+      document.getElementById('kpi-weekly-mileage').textContent = data.summary.total_weekly_mileage.toLocaleString();
+      document.getElementById('kpi-pending-tasks').textContent = data.summary.pending_tasks;
+
+      // Update header & sidebar badges
+      document.getElementById('header-active-vehicles').textContent = `${data.summary.total_vehicles} Active Vehicles`;
+      document.getElementById('header-username').textContent = userData.username;
+      document.getElementById('header-initials').textContent = userData.username.slice(0, 2).toUpperCase();
+      document.getElementById('sidebar-username').textContent = userData.username;
+      document.getElementById('sidebar-vehicle-count').textContent = `${userData.vehicle_count} Vehicles Registered`;
+      document.getElementById('sidebar-due-badge').textContent = `${data.summary.pending_tasks} Due`;
+
+      const headerBadge = document.getElementById('header-badge');
+      if (data.summary.pending_tasks > 0) {
+        headerBadge.textContent = data.summary.pending_tasks;
+        headerBadge.classList.remove('hidden');
+      } else {
+        headerBadge.classList.add('hidden');
+      }
+
+      // Update filter tab counts
+      const commutersCount = garageVehicles.filter(v => v.weekly_mileage >= 100).length;
+      const seasonalCount = garageVehicles.filter(v => v.weekly_mileage < 100).length;
+      document.getElementById('filter-count-all').textContent = garageVehicles.length;
+      document.getElementById('filter-count-commuter').textContent = commutersCount;
+      document.getElementById('filter-count-seasonal').textContent = seasonalCount;
+
+      renderVehicleCards();
+    }
+
+    function setGarageFilter(filterType, btn) {
+      currentGarageFilter = filterType;
+      document.querySelectorAll('.garage-filter-tab').forEach(b => {
+        b.classList.remove('bg-surface-container-high', 'text-primary', 'font-semibold');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-surface-container-high', 'text-primary', 'font-semibold');
+      btn.classList.remove('text-on-surface-variant');
+      renderVehicleCards();
+    }
+
+    function renderVehicleCards() {
+      const listContainer = document.getElementById('vehicle-list');
+      if (!listContainer) return;
+
+      const filtered = garageVehicles.filter(v => {
+        if (currentGarageFilter === 'commuter') return v.weekly_mileage >= 100;
+        if (currentGarageFilter === 'seasonal') return v.weekly_mileage < 100;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listContainer.innerHTML = `
+          <div class="bg-surface-container-low p-space-lg rounded-xl text-on-surface-variant text-center">
+            No vehicles match this filter.
+          </div>`;
+        return;
+      }
+
+      listContainer.innerHTML = filtered.map(v => {
+        const badgeColor =
+          v.type === 'ev' ? 'bg-primary-container/15 text-primary-container' :
+          v.type === 'hybrid' ? 'bg-secondary-container/20 text-secondary' :
+          'bg-tertiary-container/20 text-tertiary';
+
+        const barColor =
+          v.type === 'ev' ? 'bg-primary-container' :
+          v.type === 'hybrid' ? 'bg-secondary-container' :
+          'bg-tertiary-container';
+
+        const statusBanner = v.has_alert
+          ? `<div class="p-space-sm rounded-lg bg-error-container/15 border border-error/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+               <div class="flex items-center gap-2">
+                 <span class="material-symbols-outlined text-[18px] text-error animate-pulse">warning</span>
+                 <span class="font-body-sm text-body-sm text-on-surface font-medium">Due Now: <span class="text-error font-semibold">${v.due_tasks.join(', ').replace(/_/g, ' ')}</span></span>
+               </div>
+               <a class="font-label-sm text-label-sm text-error hover:underline flex items-center gap-1 font-bold uppercase tracking-wider" href="/alerts">View in Notifications</a>
+             </div>`
+          : `<div class="flex items-center justify-between py-1">
+               <div class="flex items-center gap-2">
+                 <span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+                 <span class="font-body-sm text-body-sm text-on-surface-variant">No pending maintenance notifications</span>
+               </div>
+               <span class="font-label-sm text-[10px] px-2 py-0.5 rounded bg-tertiary-container/20 text-tertiary font-semibold uppercase tracking-wider">Status Clear</span>
+             </div>`;
+
+        return `
+          <div class="bg-surface-container-low p-space-lg rounded-xl shadow-lg relative overflow-hidden transition-all hover:bg-surface-container">
+            <div class="absolute top-0 left-0 bottom-0 w-1.5 ${barColor}"></div>
+            <div class="flex flex-col gap-space-md pl-space-xs">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+                <div class="flex flex-col">
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-title-md text-title-md text-on-surface font-semibold">${formatVehicleHeading(v.year, v.model_name)}</h3>
+                    <span class="font-label-sm text-label-sm uppercase px-2 py-0.5 rounded-full ${badgeColor} font-bold">${v.type}</span>
+                  </div>
+                  <div class="flex items-center gap-space-sm font-label-sm text-label-sm text-outline mt-0.5">
+                    <span class="text-tertiary font-semibold">${v.category}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 self-end sm:self-auto">
+                  <button onclick="logMiles(${v.id})" class="px-3 py-1.5 rounded-lg bg-surface-container-high text-primary hover:bg-primary-container hover:text-on-primary-container font-label-sm text-label-sm transition-all font-semibold flex items-center gap-1 shadow-sm">
+                    <span class="material-symbols-outlined text-[15px]">add_circle</span>Log Miles
+                  </button>
+                  <button onclick="deleteVehicle(${v.id})" class="p-1.5 rounded-lg bg-surface-container text-outline hover:text-error hover:bg-error-container/20 transition-colors" title="Remove Vehicle">
+                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-space-md p-space-md bg-surface-container rounded-lg">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase text-outline">Current Odometer</span>
+                  <span class="font-telemetry-metric text-telemetry-metric text-primary-container">${v.odometer.toLocaleString()} <span class="text-body-sm font-normal text-on-surface-variant">mi</span></span>
+                </div>
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase text-outline">Weekly Average</span>
+                  <span class="font-telemetry-metric text-telemetry-metric text-on-surface">${v.weekly_mileage.toLocaleString()} <span class="text-body-sm font-normal text-on-surface-variant">mi / wk</span></span>
+                </div>
+              </div>
+              <div class="pt-1 border-t border-outline-variant/20">${statusBanner}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Form submit -> POST /api/vehicles
+    const registerForm = document.getElementById('vehicle-intake-form');
+    if (registerForm) {
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const selectedMake = carMakeSelect.value === '__custom__' ? customMakeInput.value.trim() : carMakeSelect.value;
+        const selectedModel = carModelSelect.value === '__custom__' ? customModelInput.value.trim() : carModelSelect.value;
+        if (!selectedMake || !selectedModel) return;
+
+        const fullModelName = `${selectedMake} ${selectedModel}`;
+        const year = parseInt(carYearSelect.value, 10);
+        const odometer = parseInt(odoInput.value, 10) || 0;
+        const weeklyMileage = parseInt(weeklyInput.value, 10) || 0;
+        const powertrain = registerForm.querySelector('input[name="vehicle_type"]:checked').value.toLowerCase();
+
+        const response = await fetch('/api/vehicles', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model_name: fullModelName,
+            year,
+            powertrain,
+            odometer,
+            weekly_mileage: weeklyMileage
+          })
+        });
+
+        if (response.ok) {
+          showToast(`Added ${year} ${fullModelName} to your garage!`);
+          customMakeInput.value = '';
+          customModelInput.value = '';
+          odoInput.value = 0;
+          weeklyInput.value = 0;
+          await loadGarageData();
+        } else {
+          const err = await response.json();
+          alert(`Error adding vehicle: ${err.detail}`);
+        }
+      });
+    }
+
+    async function deleteVehicle(vehicleId) {
+      if (!confirm('Remove this vehicle from your garage?')) return;
+      const res = await fetch(`/api/vehicles/${vehicleId}`, { method: 'DELETE' });
+      if (res.ok) {
+        showToast('Vehicle removed from garage.');
+        await loadGarageData();
+      }
+    }
+
+    async function logMiles(vehicleId) {
+      const miles = prompt('Enter miles to add:');
+      if (!miles || isNaN(miles)) return;
+
+      const res = await fetch(`/api/vehicles/${vehicleId}/log-miles`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ miles_added: parseInt(miles, 10) })
+      });
+      if (res.ok) {
+        showToast(`Logged ${parseInt(miles, 10).toLocaleString()} miles!`);
+        await loadGarageData();
+      }
+    }
+    async function logoutUser() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+
+    loadGarageData();
+  </script>
+</body>
+</html>

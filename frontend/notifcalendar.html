@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Calendar — My Car Maintenance</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    @layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#2d3449", "outline-variant": "#3b494c", "secondary-fixed": "#d8e2ff",
+            "surface-container": "#171f33", "on-tertiary": "#003824", "error-container": "#93000a",
+            "on-primary-container": "#00626e", "surface-container-lowest": "#060e20", "on-tertiary-fixed": "#002113",
+            "inverse-primary": "#006875", "tertiary-fixed": "#6ffbbe", "on-surface": "#dae2fd",
+            "secondary-container": "#0566d9", "on-primary": "#00363d", "inverse-surface": "#dae2fd",
+            "on-secondary": "#002e6a", "surface": "#0b1326", "error": "#ffb4ab", "surface-dim": "#0b1326",
+            "surface-container-highest": "#2d3449", "on-primary-fixed": "#001f24", "on-secondary-container": "#e6ecff",
+            "primary": "#c3f5ff", "surface-container-low": "#131b2e", "on-tertiary-container": "#006645",
+            "secondary-fixed-dim": "#adc6ff", "surface-bright": "#31394d", "secondary": "#adc6ff",
+            "primary-fixed": "#9cf0ff", "tertiary-container": "#5be9ad", "outline": "#849396",
+            "on-tertiary-fixed-variant": "#005236", "tertiary-fixed-dim": "#4edea3", "surface-container-high": "#222a3d",
+            "on-background": "#dae2fd", "background": "#0b1326", "on-error": "#690005",
+            "primary-fixed-dim": "#00daf3", "inverse-on-surface": "#283044", "on-secondary-fixed-variant": "#004395",
+            "primary-container": "#00e5ff", "on-surface-variant": "#bac9cc", "surface-tint": "#00daf3",
+            "on-primary-fixed-variant": "#004f58", "tertiary": "#a8ffd2", "on-error-container": "#ffdad6",
+            "on-secondary-fixed": "#001a42"
+          },
+          borderRadius: { DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem" },
+          spacing: {
+            "space-md": "1rem", "space-lg": "1.5rem", "gutter": "1.25rem", "space-xl": "2rem",
+            "space-2xl": "3rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["JetBrains Mono"], "telemetry-metric": ["JetBrains Mono"], "headline-md": ["Plus Jakarta Sans"],
+            "display-lg": ["Plus Jakarta Sans"], "label-md": ["JetBrains Mono"], "headline-lg": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"], "title-md": ["Plus Jakarta Sans"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.08em", fontWeight: "500" }],
+            "telemetry-metric": ["28px", { lineHeight: "32px", letterSpacing: "-0.03em", fontWeight: "700" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "500" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "title-md": ["16px", { lineHeight: "24px", fontWeight: "600" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface min-h-screen">
+  <!-- Top Header -->
+  <header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30">
+    <div class="w-full h-full px-gutter-desktop flex items-center justify-between">
+      <a href="/" class="flex items-center gap-space-sm">
+        <span class="material-symbols-outlined text-primary-container text-[28px]">directions_car</span>
+        <span class="font-title-md text-title-md text-primary tracking-tight">My Car Maintenance</span>
+      </a>
+      <div class="flex items-center gap-space-md">
+        <a class="relative p-space-xs rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" href="/alerts" title="Notification Center">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span id="header-badge" class="hidden absolute top-0.5 right-0.5 px-1.5 py-0.2 bg-error text-on-error font-label-sm text-[10px] font-bold rounded-full ring-2 ring-surface-container-lowest">0</span>
+        </a>
+        <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-surface-container border border-outline-variant/20">
+          <div id="header-initials" class="w-7 h-7 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary text-xs font-bold font-label-sm">AD</div>
+          <span id="header-username" class="font-title-md text-[13px] text-on-surface font-semibold">alex_driver</span>
+          <button onclick="logoutUser()" class="ml-1 pl-2 border-l border-outline-variant/30 text-on-surface-variant hover:text-error font-label-sm text-[11px] uppercase flex items-center gap-1 transition-colors" title="Sign Out" type="button">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Bar (shown below lg) -->
+  <nav class="lg:hidden fixed top-16 left-0 right-0 z-40 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/30 px-gutter-desktop py-2 flex items-center gap-2">
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center text-on-surface-variant hover:text-on-surface font-label-sm text-xs uppercase" href="/">Fleet</a>
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center text-on-surface-variant hover:text-on-surface font-label-sm text-xs uppercase" href="/alerts">Notifications</a>
+    <a class="flex-1 py-1.5 px-3 rounded-lg text-center bg-surface-container-high text-primary font-label-sm text-xs font-bold uppercase" href="/calendar">Calendar</a>
+  </nav>
+
+  <!-- Left Sidebar -->
+  <aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-lowest border-r border-outline-variant/30 z-40 hidden lg:flex flex-col justify-between p-space-md">
+    <div class="flex flex-col gap-space-lg">
+      <div>
+        <p class="font-label-sm text-label-sm uppercase text-outline px-space-sm mb-space-xs">Telemetry Hub</p>
+        <nav class="flex flex-col gap-1">
+          <a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" href="/">
+            <span class="material-symbols-outlined text-[20px]">directions_car</span>
+            <span class="font-body-md text-body-md">Vehicle Fleet</span>
+          </a>
+          <a class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors text-on-surface-variant hover:text-on-surface hover:bg-surface-container" href="/alerts">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="font-body-md text-body-md flex-1">Notifications</span>
+            <span id="sidebar-due-badge" class="px-1.5 py-0.5 rounded-full bg-error-container text-error font-label-sm text-[10px] font-bold">0 Due</span>
+          </a>
+          <a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-sm rounded-lg transition-colors bg-surface-container-high text-primary font-title-md" href="/calendar">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span class="font-body-md text-body-md">Calendar</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Dynamic User Context Box -->
+      <div class="px-space-sm pt-space-xs">
+        <div class="p-space-sm rounded-lg bg-surface-container-low border border-outline-variant/30 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-[11px] text-outline">User Context</span>
+            <span class="font-label-sm text-[10px] px-1.5 py-0.5 rounded bg-tertiary-container/20 text-tertiary">Active</span>
+          </div>
+          <div id="sidebar-username" class="font-title-md text-sm text-on-surface font-semibold truncate">alex_driver</div>
+          <div id="sidebar-vehicle-count" class="text-[11px] text-on-surface-variant font-label-sm">Loading fleet...</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="w-full lg:pl-64">
+    <main class="w-full pt-24 bg-surface min-h-[calc(100vh-4rem)] px-gutter-desktop py-space-lg">
+      <div class="flex flex-col w-full gap-space-lg">
+        <!-- Toast Banner -->
+        <div class="hidden fixed bottom-6 right-6 z-50 px-space-md py-space-sm rounded-lg bg-surface-container-high text-primary shadow-2xl flex items-center gap-space-sm border border-primary/20 backdrop-blur-md" id="status-toast">
+          <span class="material-symbols-outlined text-[20px] text-primary-container">check_circle</span>
+          <span class="font-body-sm text-body-sm font-medium" id="toast-message">Updated.</span>
+        </div>
+
+        <!-- Title & Month Controls -->
+        <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-space-md">
+          <div class="flex flex-col gap-space-xs">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">
+              Maintenance &amp; Notifications Calendar
+            </h1>
+            <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+              Visual timeline of upcoming service intervals and due maintenance across your registered vehicles.
+            </p>
+          </div>
+
+          <!-- Month Switcher Controls -->
+          <div class="flex items-center gap-1 bg-surface-container-low px-2 py-1.5 rounded-lg self-start xl:self-auto">
+            <button id="prev-month-btn" class="p-1 rounded text-on-surface-variant hover:text-primary transition-colors" title="Previous Month" type="button">
+              <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+            </button>
+            <span id="current-month-label" class="px-3 py-1 text-on-surface font-label-md text-label-md font-semibold min-w-[130px] text-center">
+              Loading...
+            </span>
+            <button id="next-month-btn" class="p-1 rounded text-on-surface-variant hover:text-primary transition-colors" title="Next Month" type="button">
+              <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+            </button>
+            <button id="today-btn" class="ml-1 px-2.5 py-1 rounded bg-surface-container-high text-primary font-label-sm text-label-sm uppercase hover:bg-surface-bright transition-colors" type="button">
+              Today
+            </button>
+          </div>
+        </section>
+
+        <!-- Dynamic Vehicle Filter Pills & Legend -->
+        <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md p-space-md rounded-xl bg-surface-container-low shadow-sm">
+          <div id="vehicle-filter-pills" class="flex flex-wrap items-center gap-2"></div>
+          <div class="flex flex-wrap items-center gap-space-md">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Due / Overdue</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-primary-container"></span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant">Upcoming Service</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Dual-Pane Calendar + Selected Date Panel -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-desktop items-start">
+          <!-- Left 8-9 Cols: Calendar Matrix -->
+          <div class="xl:col-span-8 2xl:col-span-9 flex flex-col rounded-xl bg-surface-container-lowest p-space-md shadow-md">
+            <div class="grid grid-cols-7 gap-1 text-center py-2 mb-1 bg-surface-container-low rounded-lg">
+              <div class="font-label-sm text-label-sm uppercase text-outline">Sun</div>
+              <div class="font-label-sm text-label-sm uppercase text-outline">Mon</div>
+              <div class="font-label-sm text-label-sm uppercase text-outline">Tue</div>
+              <div class="font-label-sm text-label-sm uppercase text-outline">Wed</div>
+              <div class="font-label-sm text-label-sm uppercase text-outline">Thu</div>
+              <div class="font-label-sm text-label-sm uppercase text-outline">Fri</div>
+              <div class="font-label-sm text-label-sm uppercase text-outline">Sat</div>
+            </div>
+            <div id="calendar-days-grid" class="grid grid-cols-7 gap-1 text-on-surface font-body-sm text-body-sm"></div>
+          </div>
+
+          <!-- Right 3-4 Cols: Selected Day Details & Monthly Summary -->
+          <div class="xl:col-span-4 2xl:col-span-3 flex flex-col gap-space-md">
+            <!-- Selected Date Detail Card -->
+            <div class="flex flex-col p-space-md rounded-xl bg-surface-container-low shadow-md gap-space-md">
+              <div class="flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-label-sm text-label-sm uppercase text-outline">Selected Date</span>
+                  <span id="detail-date-heading" class="font-headline-sm text-headline-sm text-on-surface">--</span>
+                </div>
+                <span id="detail-status-badge" class="px-2 py-0.5 rounded font-label-sm text-label-sm bg-surface-container text-on-surface-variant uppercase font-bold">
+                  0 Tasks
+                </span>
+              </div>
+              <div id="detail-tasks-container" class="flex flex-col gap-2"></div>
+            </div>
+
+            <!-- Monthly Summary Card -->
+            <div class="flex flex-col p-space-md rounded-xl bg-surface-container-low shadow-sm gap-space-md">
+              <div class="flex items-center justify-between">
+                <span class="font-title-md text-title-md text-on-surface font-semibold">Monthly Summary</span>
+                <span id="summary-month-label" class="font-label-sm text-label-sm text-outline">--</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center">
+                <div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col items-center">
+                  <span id="summary-due-count" class="font-telemetry-metric text-telemetry-metric text-error">0</span>
+                  <span class="font-label-sm text-[10px] text-outline uppercase tracking-wider">Due Now</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col items-center">
+                  <span id="summary-upcoming-count" class="font-telemetry-metric text-telemetry-metric text-primary">0</span>
+                  <span class="font-label-sm text-[10px] text-outline uppercase tracking-wider">Scheduled</span>
+                </div>
+              </div>
+              <a class="w-full py-2.5 px-3 rounded-lg bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors flex items-center justify-between text-body-md font-body-md" href="/alerts">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-primary">view_list</span>
+                  <span>Switch to Notification Center</span>
+                </div>
+                <span class="material-symbols-outlined text-[16px] text-outline">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let activeDate = new Date();
+    let selectedDateStr = formatDateISO(new Date());
+    let selectedVehicleId = 'all';
+    let allVehicles = [];
+    let vehicleTasks = [];
+
+    const monthNames = [
+      "January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    function formatDateISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('status-toast');
+      document.getElementById('toast-message').innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    async function loadCalendarData() {
+      const [vehiclesRes, userRes] = await Promise.all([
+        fetch('/api/vehicles'),
+        fetch('/api/user')
+      ]);
+      const vehiclesData = await vehiclesRes.json();
+      const userData = await userRes.json();
+
+      allVehicles = vehiclesData.vehicles;
+      vehicleTasks = [];
+
+      allVehicles.forEach(vehicle => {
+        vehicle.tasks.forEach(task => {
+          vehicleTasks.push({
+            vehicleId: vehicle.id,
+            vehicleName: vehicle.model_name,
+            vehicleType: vehicle.type,
+            odometer: vehicle.odometer,
+            taskName: task.name,
+            taskTitle: task.title,
+            intervalDays: task.interval_days,
+            lastDone: task.last_done,
+            dueDate: task.next_due,
+            isDue: task.is_due
+          });
+        });
+      });
+
+      const dueCount = vehicleTasks.filter(t => t.isDue).length;
+      document.getElementById('header-username').textContent = userData.username;
+      document.getElementById('header-initials').textContent = userData.username.slice(0, 2).toUpperCase();
+      document.getElementById('sidebar-username').textContent = userData.username;
+      document.getElementById('sidebar-vehicle-count').textContent = `${userData.vehicle_count} Vehicles Registered`;
+      document.getElementById('sidebar-due-badge').textContent = `${dueCount} Due`;
+
+      const headerBadge = document.getElementById('header-badge');
+      if (dueCount > 0) {
+        headerBadge.textContent = dueCount;
+        headerBadge.classList.remove('hidden');
+      } else {
+        headerBadge.classList.add('hidden');
+      }
+
+      renderVehicleFilterPills();
+      renderCalendar();
+      renderSelectedDatePanel();
+    }
+
+    function renderVehicleFilterPills() {
+      const container = document.getElementById('vehicle-filter-pills');
+      const allActive = selectedVehicleId === 'all';
+
+      let html = `<span class="font-label-sm text-label-sm uppercase text-outline mr-1">Vehicles:</span>`;
+      html += `
+        <button onclick="setVehicleFilter('all')" class="px-3 py-1 rounded-full font-label-sm text-label-sm ${allActive ? 'bg-primary/15 text-primary font-semibold' : 'bg-surface-container-high text-on-surface-variant hover:text-on-surface'} transition-colors" type="button">
+          All Vehicles (${allVehicles.length})
+        </button>`;
+
+      allVehicles.forEach(v => {
+        const isSelected = selectedVehicleId === v.id;
+        html += `
+          <button onclick="setVehicleFilter(${v.id})" class="px-3 py-1 rounded-full font-label-sm text-label-sm ${isSelected ? 'bg-primary/15 text-primary font-semibold' : 'bg-surface-container-high text-on-surface-variant hover:text-on-surface'} transition-colors" type="button">
+            ${v.model_name}
+          </button>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function setVehicleFilter(id) {
+      selectedVehicleId = id;
+      renderVehicleFilterPills();
+      renderCalendar();
+      renderSelectedDatePanel();
+    }
+
+    function getFilteredTasks() {
+      if (selectedVehicleId === 'all') return vehicleTasks;
+      return vehicleTasks.filter(t => t.vehicleId === selectedVehicleId);
+    }
+
+    function renderCalendar() {
+      const year = activeDate.getFullYear();
+      const month = activeDate.getMonth();
+      const todayStr = formatDateISO(new Date());
+      const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+
+      document.getElementById('current-month-label').textContent = `${monthNames[month]} ${year}`;
+      document.getElementById('summary-month-label').textContent = `${monthNames[month]} ${year}`;
+
+      const filteredTasks = getFilteredTasks();
+      const monthTasks = filteredTasks.filter(t => t.dueDate.startsWith(monthPrefix));
+      document.getElementById('summary-due-count').textContent = monthTasks.filter(t => t.isDue).length;
+      document.getElementById('summary-upcoming-count').textContent = monthTasks.filter(t => !t.isDue).length;
+
+      const firstDayOfWeek = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const daysInPrevMonth = new Date(year, month, 0).getDate();
+
+      const grid = document.getElementById('calendar-days-grid');
+      let cellsHTML = '';
+
+      for (let i = firstDayOfWeek - 1; i >= 0; i--) {
+        const dayNum = daysInPrevMonth - i;
+        cellsHTML += `
+          <div class="min-h-[110px] p-2 rounded-lg bg-surface-container-low/40 opacity-40 flex flex-col justify-between">
+            <span class="font-label-sm text-label-sm text-outline">${dayNum}</span>
+          </div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const isToday = dateStr === todayStr;
+        const isSelected = dateStr === selectedDateStr;
+        const dayEvents = filteredTasks.filter(t => t.dueDate === dateStr);
+
+        const dayNumberBadge = isToday
+          ? `<span class="flex items-center justify-center w-6 h-6 rounded-full bg-primary-container text-on-primary font-label-sm text-[11px] font-bold">${day}</span>`
+          : `<span class="font-label-sm text-label-sm ${isSelected ? 'text-primary font-bold' : 'text-on-surface-variant group-hover:text-primary'}">${day}</span>`;
+
+        const eventsHTML = dayEvents.map(ev => `
+          <div class="p-1.5 rounded ${ev.isDue ? 'bg-error/15 text-error' : 'bg-primary-container/15 text-primary'} flex flex-col gap-0.5 mt-1">
+            <div class="flex items-center gap-1 font-label-sm text-[10px] font-semibold leading-tight">
+              <span class="material-symbols-outlined text-[13px]">${ev.isDue ? 'warning' : 'build'}</span>
+              <span class="truncate">${ev.vehicleName}: ${ev.taskTitle}</span>
+            </div>
+          </div>
+        `).join('');
+
+        const borderClass = isSelected ? 'ring-2 ring-primary-container bg-surface-container-highest' : 'bg-surface-container-low hover:bg-surface-container';
+
+        cellsHTML += `
+          <div onclick="selectDate('${dateStr}')" class="min-h-[110px] p-2 rounded-lg ${borderClass} transition-all flex flex-col justify-between cursor-pointer group">
+            <div class="flex items-center justify-between">
+              ${dayNumberBadge}
+              ${isToday ? '<span class="font-label-sm text-[9px] px-1 rounded bg-primary-container text-on-primary uppercase font-bold">Today</span>' : ''}
+            </div>
+            <div class="flex flex-col gap-1">${eventsHTML}</div>
+          </div>`;
+      }
+
+      grid.innerHTML = cellsHTML;
+    }
+
+    function selectDate(dateStr) {
+      selectedDateStr = dateStr;
+      renderCalendar();
+      renderSelectedDatePanel();
+    }
+
+    function renderSelectedDatePanel() {
+      const [y, m, d] = selectedDateStr.split('-').map(Number);
+      const displayDate = new Date(y, m - 1, d).toLocaleDateString('en-US', {
+        month: 'short', day: 'numeric', year: 'numeric'
+      });
+
+      document.getElementById('detail-date-heading').textContent = displayDate;
+
+      const dayTasks = getFilteredTasks().filter(t => t.dueDate === selectedDateStr);
+      const badge = document.getElementById('detail-status-badge');
+      const container = document.getElementById('detail-tasks-container');
+
+      badge.textContent = `${dayTasks.length} Task${dayTasks.length === 1 ? '' : 's'}`;
+
+      if (dayTasks.length === 0) {
+        container.innerHTML = `
+          <div class="p-space-md rounded-lg bg-surface-container text-on-surface-variant text-body-sm">
+            No maintenance scheduled for this date. Click any highlighted day on the calendar to inspect its service tasks.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = dayTasks.map(t => `
+        <div class="p-space-sm rounded-lg bg-surface-container flex flex-col gap-2 border border-outline-variant/20">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-label-sm uppercase ${t.isDue ? 'text-error font-bold' : 'text-primary'}">${t.isDue ? 'Due Now' : 'Scheduled'}</span>
+            <span class="font-label-sm text-[10px] text-outline uppercase">${t.vehicleType}</span>
+          </div>
+          <div class="font-title-md text-title-md text-on-surface font-semibold">${t.taskTitle}</div>
+          <div class="font-body-sm text-body-sm text-on-surface-variant">${t.vehicleName} • ${t.odometer.toLocaleString()} mi</div>
+          <div class="font-label-sm text-[11px] text-outline">Interval: ${t.intervalDays} days • Last done: ${t.lastDone}</div>
+          <button onclick="completeCalendarTask(${t.vehicleId}, '${t.taskName}', '${t.taskTitle}')" class="mt-1 w-full py-2 px-3 rounded-lg bg-primary-container text-on-primary font-title-md text-body-sm font-semibold hover:bg-primary transition-all flex items-center justify-center gap-1.5" type="button">
+            <span class="material-symbols-outlined text-[16px]">check</span>
+            <span>Mark Complete &amp; Log</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    async function completeCalendarTask(vehicleId, taskName, taskTitle) {
+      const res = await fetch(`/api/vehicles/${vehicleId}/tasks/complete`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ task_name: taskName })
+      });
+
+      if (res.ok) {
+        showToast(`Completed "${taskTitle}" and moved next due date forward!`);
+        await loadCalendarData();
+      }
+    }
+
+    document.getElementById('prev-month-btn').addEventListener('click', () => {
+      activeDate.setMonth(activeDate.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById('next-month-btn').addEventListener('click', () => {
+      activeDate.setMonth(activeDate.getMonth() + 1);
+      renderCalendar();
+    });
+
+    document.getElementById('today-btn').addEventListener('click', () => {
+      activeDate = new Date();
+      selectedDateStr = formatDateISO(activeDate);
+      renderCalendar();
+      renderSelectedDatePanel();
+    });
+
+    async function logoutUser() {
+      await fetch('/api/logout', { method: 'POST' });
+      window.location.href = '/login';
+    }
+
+    loadCalendarData();
+  </script>
+</body>
+</html>
