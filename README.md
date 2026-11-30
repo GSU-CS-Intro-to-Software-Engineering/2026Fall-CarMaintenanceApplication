@@ -1,10 +1,8 @@
 # 2026Fall-CarMaintenanceApplication
+## Problem Statement
+- At-home car care can be intimidating, especially to new car owners, as some may find it difficult to keep track of every task necessary for proper vehicle maintenance.
 
-## 2026Fall-CarMaintenanceApplication
-
-### 2026Fall-CarMaintenanceApplication
-
-Killian Yancey
-
-- bulletpoint
-  - bulletpoint
+901459028 - Killian
+901455821 - Molly
+901437461 - Mikey
+901464621 - Marleny
