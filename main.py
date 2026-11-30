@@ -224,6 +224,16 @@ class User:
         self._vehicles = [v for v in self._vehicles if v.id != vehicle_id]
         return len(self._vehicles) < initial_len
 
+# update user, pass and delete account added after AI code audit
+    def update_username(self, username: str) -> None:
+        self._username = username
+
+    def update_password(self, raw_password: str) -> None:
+        self._passw = hash_password(raw_password)
+
+    def delete_account(self) -> None:
+        self._vehicles.clear()
+
 
 class NotificationService:
     def __init__(self) -> None:
@@ -297,8 +307,16 @@ def save_data() -> None:
             })
         payload["users"].append(user_dict)
 
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
+
+# added after AI code audit, gives a readable message in case data cannot be saved
+    try:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2)
+    except (OSError, TypeError) as exc:
+        raise HTTPException(
+            status_code=500,
+            detail="Could not save application data.",
+        ) from exc
 
 
 def seed_default_data() -> None:
@@ -347,8 +365,12 @@ def load_data() -> None:
         seed_default_data()
         return
 
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        payload = json.load(f)
+## added after AI code audit, more error handling
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError("Could not load application data.") from exc
 
     for u_data in payload.get("users", []):
         user = User(
@@ -479,28 +501,52 @@ class TaskCompleteRequest(BaseModel):
     task_name: str
     completion_date: Optional[str] = None
 
+# accountupdaterequest model added after AI code audit
+class AccountUpdateRequest(BaseModel):
+    username: Optional[str] = None
+    password: Optional[str] = None
 
+# registrationService class added after AI code audit
+# requires username and password to have a certain amount of characters now
+# returns 409 if username is taken
+class RegistrationService:
+    def register(
+        self,
+        username: str,
+        password: str,
+        response: Response,
+    ) -> dict:
+        clean_username = username.strip()
+        if len(clean_username) < 3:
+            raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
+        if len(password) < 4:
+            raise HTTPException(status_code=400, detail="Password must be at least 4 characters.")
+
+        key = clean_username.lower()
+        if key in USERS:
+            raise HTTPException(status_code=409, detail="Username is already taken.")
+
+        new_id = max([user.id for user in USERS.values()] or [0]) + 1
+        new_user = User(
+            user_id=new_id,
+            username=clean_username,
+            passw_hash=hash_password(password),
+        )
+        USERS[key] = new_user
+        save_data()
+
+        token = secrets.token_hex(24)
+        SESSIONS[token] = key
+        response.set_cookie(key="session_token", value=token, httponly=True, samesite="lax")
+        return {"status": "success", "username": new_user.username}
+
+
+registration_service = RegistrationService()
+
+# changed after AI code audit, logic moved into RegistrationService; now just delegates
 @app.post("/api/register")
 def register_user(req: AuthRequest, response: Response):
-    clean_username = req.username.strip()
-    if len(clean_username) < 3:
-        raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
-    if len(req.password) < 4:
-        raise HTTPException(status_code=400, detail="Password must be at least 4 characters.")
-
-    key = clean_username.lower()
-    if key in USERS:
-        raise HTTPException(status_code=409, detail="Username is already taken.")
-
-    new_id = max([u.id for u in USERS.values()] or [0]) + 1
-    new_user = User(user_id=new_id, username=clean_username, passw_hash=hash_password(req.password))
-    USERS[key] = new_user
-    save_data()
-
-    token = secrets.token_hex(24)
-    SESSIONS[token] = key
-    response.set_cookie(key="session_token", value=token, httponly=True, samesite="lax")
-    return {"status": "success", "username": new_user.username}
+    return registration_service.register(req.username, req.password, response)
 
 
 @app.post("/api/login")
@@ -533,6 +579,48 @@ def get_user_profile(request: Request):
         "username": user.username,
         "vehicle_count": len(user.get_vehicles()),
     }
+
+# added after AI code audit, lets a user change username, pass, or both
+@app.patch("/api/user")
+def update_user_account(req: AccountUpdateRequest, request: Request):
+    user = require_user(request)
+    old_key = user.username.lower()
+
+    if req.username is not None:
+        clean_username = req.username.strip()
+        if len(clean_username) < 3:
+            raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
+        new_key = clean_username.lower()
+        if new_key != old_key and new_key in USERS:
+            raise HTTPException(status_code=409, detail="Username is already taken.")
+        user.update_username(clean_username)
+        if new_key != old_key:
+            USERS.pop(old_key, None)
+            USERS[new_key] = user
+            for token, session_key in SESSIONS.items():
+                if session_key == old_key:
+                    SESSIONS[token] = new_key
+
+    if req.password is not None:
+        if len(req.password) < 4:
+            raise HTTPException(status_code=400, detail="Password must be at least 4 characters.")
+        user.update_password(req.password)
+
+    save_data()
+    return {"status": "success", "username": user.username}
+
+# added after AI code audit, deletes user account
+@app.delete("/api/user")
+def delete_user_account(request: Request, response: Response):
+    user = require_user(request)
+    user.delete_account()
+    USERS.pop(user.username.lower(), None)
+    token = request.cookies.get("session_token")
+    if token:
+        SESSIONS.pop(token, None)
+    response.delete_cookie(key="session_token")
+    save_data()
+    return {"status": "success", "message": "Account deleted"}
 
 
 @app.get("/api/vehicles")
@@ -640,9 +728,14 @@ def complete_task(vehicle_id: int, req: TaskCompleteRequest, request: Request):
     vehicle = next((v for v in user.get_vehicles() if v.id == vehicle_id), None)
     if not vehicle:
         raise HTTPException(status_code=404, detail="Vehicle not found")
-
-    done_date = dt.date.fromisoformat(req.completion_date) if req.completion_date else dt.date.today()
+    
+# changed after AI code audit, date parsing moved inside try so a bad date returns 400, not 500
     try:
+        done_date = (
+            dt.date.fromisoformat(req.completion_date)
+            if req.completion_date
+            else dt.date.today()
+        )
         vehicle.mark_done(req.task_name, done_date)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
