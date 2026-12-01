@@ -317,8 +317,6 @@ def save_data() -> None:
             status_code=500,
             detail="Could not save application data.",
         ) from exc
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
 
 
 def seed_default_data() -> None:
@@ -373,8 +371,6 @@ def load_data() -> None:
             payload = json.load(f)
     except (OSError, json.JSONDecodeError) as exc:
         raise RuntimeError("Could not load application data.") from exc
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        payload = json.load(f)
 
     for u_data in payload.get("users", []):
         user = User(
@@ -551,29 +547,6 @@ registration_service = RegistrationService()
 @app.post("/api/register")
 def register_user(req: AuthRequest, response: Response):
     return registration_service.register(req.username, req.password, response)
-
-@app.post("/api/register")
-def register_user(req: AuthRequest, response: Response):
-    clean_username = req.username.strip()
-    if len(clean_username) < 3:
-        raise HTTPException(status_code=400, detail="Username must be at least 3 characters.")
-    if len(req.password) < 4:
-        raise HTTPException(status_code=400, detail="Password must be at least 4 characters.")
-
-    key = clean_username.lower()
-    if key in USERS:
-        raise HTTPException(status_code=409, detail="Username is already taken.")
-
-    new_id = max([u.id for u in USERS.values()] or [0]) + 1
-    new_user = User(user_id=new_id, username=clean_username, passw_hash=hash_password(req.password))
-    USERS[key] = new_user
-    save_data()
-
-    token = secrets.token_hex(24)
-    SESSIONS[token] = key
-    response.set_cookie(key="session_token", value=token, httponly=True, samesite="lax")
-    return {"status": "success", "username": new_user.username}
-
 
 @app.post("/api/login")
 def login_user(req: AuthRequest, response: Response):
@@ -762,9 +735,6 @@ def complete_task(vehicle_id: int, req: TaskCompleteRequest, request: Request):
             if req.completion_date
             else dt.date.today()
         )
-
-    done_date = dt.date.fromisoformat(req.completion_date) if req.completion_date else dt.date.today()
-    try:
         vehicle.mark_done(req.task_name, done_date)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -782,4 +752,4 @@ def get_notifications(request: Request):
         "notifications": notifications,
         "count": len(notifications),
     }
-    }
+
